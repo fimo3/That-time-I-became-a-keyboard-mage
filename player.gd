@@ -5,7 +5,7 @@ var spell_typing = false
 var spell_processing = false
 var letters_pressed= []
 var selected_types = []
-var selected_area = ""
+var selected_areas = []
 var selected_fxs = []
 var selected_targ = ""
 var selected_modifier = ""
@@ -54,7 +54,7 @@ func _process(_delta) -> void:
 		spell_processing = false
 func process_spell() -> void:
 	selected_types.clear()
-	selected_area == ""
+	selected_areas.clear()
 	selected_fxs.clear()
 	selected_targ == ""
 	selected_modifier = ""
@@ -78,15 +78,15 @@ func process_spell() -> void:
 			if selected_types.size() < 2:
 				selected_types.append(spell_types[key])
 		elif spell_casting_area.has(key):
-			if selected_area=="":
-				selected_area+=spell_casting_area[key]
+			if selected_fxs.size() < 2:
+				selected_areas.append(spell_casting_area[key])
 		elif spell_effect.has(key):
 			if selected_fxs.size() < 2:
 				selected_fxs.append(spell_effect[key])
 		i += 1
 	print(letters_pressed)
 	print("Types: ", selected_types)
-	print("Area: ", selected_area)
+	print("Area: ", selected_areas)
 	print("Effects: ", selected_fxs)
 	if selected_targ == "":
 		selected_targ = "target random enemy"
