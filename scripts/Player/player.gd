@@ -17,6 +17,7 @@ var spell_target_keys = ["5","T","6","Y","7","U","8","I"]
 var spell_modifier_keys = ["G","B","H","N","J","J"]
 var spell_target = {"5T":"target first enemy", "T5":"target first enemy", "6Y":"target last enemy", "Y6":"target last enemy", "7U":"target strongest enemy", "U7":"target strongest enemy", "8I":"target weakest enemy", "I8":"target weakest enemy"}
 var spell_modifier = {"GB":"chain", "BG":"chain", "HN":"multishot", "NH":"multishot", "JJ":"delayed"}
+
 func _ready() -> void:
 	position.y = get_viewport().size.y / 2
 
@@ -52,6 +53,7 @@ func _process(_delta) -> void:
 	if spell_processing:
 		process_spell()
 		spell_processing = false
+
 func process_spell() -> void:
 	selected_types.clear()
 	selected_areas.clear()
@@ -59,7 +61,7 @@ func process_spell() -> void:
 	selected_targ == ""
 	selected_modifier = ""
 	var i = 0
-	
+
 	while i < letters_pressed.size():
 		if i + 1 < letters_pressed.size():
 			var combination = letters_pressed[i] + letters_pressed[i+1]
@@ -92,7 +94,6 @@ func process_spell() -> void:
 		selected_targ = "target random enemy"
 	print("Target: ", selected_targ)
 	print("Modifier: ", selected_modifier)
-	
 
 func is_valid_letter(key) -> bool:
 	var letter = char(key)
