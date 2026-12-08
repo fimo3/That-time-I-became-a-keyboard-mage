@@ -1,11 +1,16 @@
+@abstract
 class_name Effect extends Resource 
-var duration
+signal ended(effect: Effect)
+var _name: String
+var _duration: int
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@abstract func apply(enemy:Enemy)->void
+@abstract func stackeffect(stacks:int, enemy:Enemy)->void
 
+func tick(delta: float):
+	_duration -= delta;
+	if _duration == 0:
+		ended.emit(self)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func init(duration:int):
+	_duration = duration

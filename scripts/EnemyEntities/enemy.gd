@@ -1,24 +1,47 @@
-extends Node
+class_name Enemy
+extends CharacterBody2D
 
-class Enemy:
-	var _hp:int:
-		set(value): _hp = maxi(0, value)
-		get(): return _hp
-	var _damage:int:
-		get(): return _damage
-	var _xp:int:
-		get(): return _xp
-	var _effects = Array(Array())
-	func applyEffect(effect: Effect) -> void:
-		pass
-	func hurt(dmg: int) -> void:
-		_hp -= dmg
+signal died(xp:int)
 
-# Called when the node enters the scene tree for the first time.
+var _name:String
+var _hp:int
+var _damage:int
+var _speed:int
+var _xp:int
+var _effects: Dictionary[String, int]
+var _immunity: Effect
+var _direction: Vector2
+
+func init(p_name:String, hp:int, damage:int, speed:int, xp:int, immunity):
+	_name = p_name
+	_hp = hp
+	_damage = damage
+	_speed = speed
+	_xp = xp
+	if immunity: _immunity = immunity
+	_direction = Vector2(300, 0)
+
+func hurt(dmg: int) -> void:
+	_hp -= dmg
+	if _hp == 0:
+		died.emit(_xp)
+
+func applyEffect(effect: Effect) -> void:
+	if effect._name == _immunity._name:
+		return;
+	effect.apply(self)
+	effect.ended.connect(removeEffect)
+	if _effects.find_key(effect._name):
+		_effects[effect._name] += 1
+		effect.stackeffect(_effects[effect._name], self)
+
+func removeEffect(effect:Effect):
+	_effects[effect._name] -= 1
+
 func _ready() -> void:
-	pass # Replace with function body.
+	init("Pesho", 300, 20, 30, 10, null)
+	print("Enemy " + _name + " created!")
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _physics_process(delta: float) -> void:
+	velocity = _speed * _direction * delta
+	move_and_slide()
