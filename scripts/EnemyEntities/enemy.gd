@@ -8,7 +8,8 @@ var _hp:int
 var _damage:int
 var _speed:int
 var _xp:int
-var _effects: Dictionary[String, int]
+var _effectStack: Dictionary[String, int]
+var _effects: Array[Effect]
 var _immunity: Effect
 var _direction: Vector2
 
@@ -19,7 +20,7 @@ func init(p_name:String, hp:int, damage:int, speed:int, xp:int, immunity):
 	_speed = speed
 	_xp = xp
 	if immunity: _immunity = immunity
-	_direction = Vector2(300, 0)
+	_direction = Vector2(1, 0)
 
 func hurt(dmg: int) -> void:
 	_hp -= dmg
@@ -29,19 +30,26 @@ func hurt(dmg: int) -> void:
 func applyEffect(effect: Effect) -> void:
 	if effect._name == _immunity._name:
 		return;
+	_effects.push_back(effect)
 	effect.apply(self)
 	effect.ended.connect(removeEffect)
-	if _effects.find_key(effect._name):
-		_effects[effect._name] += 1
-		effect.stackeffect(_effects[effect._name], self)
+	if _effectStack.find_key(effect._name):
+		_effectStack[effect._name] += 1
+		effect.stackeffect(_effectStack[effect._name], self)
 
 func removeEffect(effect:Effect):
-	_effects[effect._name] -= 1
+	_effectStack[effect._name] -= 1
+	_effects.erase(effect)
+	effect.kill(self)
 
 func _ready() -> void:
 	init("Pesho", 300, 20, 30, 10, null)
 	print("Enemy " + _name + " created!")
 
+func _process(delta: float) -> void:
+	for e in _effects:
+		e.tick()
+
 func _physics_process(delta: float) -> void:
-	velocity = _speed * _direction * delta
+	velocity = _speed * 1000 * _direction * delta
 	move_and_slide()
