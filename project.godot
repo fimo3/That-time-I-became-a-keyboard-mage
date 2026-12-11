@@ -24,6 +24,13 @@ window/stretch/aspect="expand"
 
 project/assembly_name="gay niggers"
 
+[file_customization]
+
+folder_colors={
+"res://Scenes/": "red",
+"res://Scripts/": "purple"
+}
+
 [input]
 
 stats={
