@@ -29,7 +29,7 @@ func aoeConst(_key: String) -> void:
 	key = _key
 
 func _ready() -> void:
-	effect = Effect.new(2, "slowness", 100, Color(10,0,0))
+	effect = Effect.new(2, "slowness", 5, Color(10,0,0))
 	aoeConst("C")
 
 func _on_body_entered(body: Node2D) -> void:
