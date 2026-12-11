@@ -7,7 +7,7 @@ is_miniboss_wave: bool)
 signal wave_finished_spawning(wave_number: int)
 
 
-# WAVE SETTINGS
+# wave settings
 
 @export_group("Enemy Count")
 
@@ -26,7 +26,7 @@ signal wave_finished_spawning(wave_number: int)
 
 
 
-# CURRENT WAVE DATA
+# wave data
 
 var current_wave: int = 0
 var speed_bonus: int = 0
@@ -35,7 +35,7 @@ var next_wave_is_paused: bool = false
 
 
 
-# WAVE CALCULATIONS
+# wave/enemy calculation
 
 func get_enemy_count(wave: int) -> int:
 	return starting_enemy_count + (wave - 1) * enemies_per_wave
@@ -48,7 +48,7 @@ func is_miniboss_wave(wave: int) -> bool:
 
 
 
-# WAVE PROGRESSION
+# wave progresion
 
 func _ready() -> void:
 	start_wave_system()
@@ -97,7 +97,7 @@ func _run_wave(wave_number: int) -> void:
 	print("Finished spawning wave ", wave_number)
 	wave_finished_spawning.emit(wave_number)
 
-	# The next wave starts 3 seconds after the final spawn.
+	# the next wave timer
 	await get_tree().create_timer(next_wave_delay).timeout
 
 	start_next_wave()
