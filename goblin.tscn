@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dnwa57e4yyov"]
+
+[ext_resource type="Script" uid="uid://dunk4gf6t6x51" path="res://scripts/EnemyEntities/enemy.gd" id="1_7k104"]
+[ext_resource type="Texture2D" uid="uid://b331vhwon0ybw" path="res://assets/goblin_attack1.png" id="2_utad2"]
+[ext_resource type="Texture2D" uid="uid://b8qwjssvfcc0t" path="res://assets/goblin_attack2.png" id="3_3s2j4"]
+[ext_resource type="Texture2D" uid="uid://jxqbogeyii7k" path="res://assets/goblin_walking2.png" id="4_6nebt"]
+[ext_resource type="Texture2D" uid="uid://ctel815wp4pmc" path="res://assets/goblin_idle.png" id="5_ixvp6"]
+[ext_resource type="Texture2D" uid="uid://gku6k7f02n86" path="res://assets/goblin_walking1.png" id="6_mq4fs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rewm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dl46o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_utad2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3s2j4")
+}],
+"loop": 1,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_6nebt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ixvp6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mq4fs")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 6.0
+}]
+
+[node name="Goblin" type="CharacterBody2D" unique_id=209700674]
+script = ExtResource("1_7k104")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=2137923545]
+position = Vector2(0, 1.5258789e-05)
+shape = SubResource("RectangleShape2D_3rewm")
+
+[node name="Goblin" type="AnimatedSprite2D" parent="." unique_id=2073577295]
+position = Vector2(3, 0)
+scale = Vector2(0.04, 0.04)
+sprite_frames = SubResource("SpriteFrames_dl46o")
+animation = &"Walk"
+autoplay = "Walk"
+frame = 2
+frame_progress = 0.85290146
+
+[node name="RayFront" type="RayCast2D" parent="." unique_id=128456825]
+target_position = Vector2(26, 0)
