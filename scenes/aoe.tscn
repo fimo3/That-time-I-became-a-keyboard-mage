@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dp08t4si04ing"]
+
+[ext_resource type="Script" uid="uid://ees37gd7jyst" path="res://scripts/Aoe/aoe.gd" id="1_6bxxs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rewm"]
+size = Vector2(66, 2262.25)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3rewm"]
+radius = 17.862282
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6stc8"]
+size = Vector2(5, 4.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omr18"]
+size = Vector2(136.6875, 65.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxrq7"]
+size = Vector2(91.33334, 163.99997)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nsqk1"]
+radius = 3.0
+
+[node name="Aoe" type="Area2D" unique_id=1925548861]
+script = ExtResource("1_6bxxs")
+
+[node name="LineC" type="CollisionShape2D" parent="." unique_id=1980812166]
+position = Vector2(-0.3999939, 0)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_3rewm")
+disabled = true
+
+[node name="LineV" type="CollisionShape2D" parent="." unique_id=1052643898]
+position = Vector2(-0.3999939, 0)
+rotation = 1.5707964
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_3rewm")
+disabled = true
+
+[node name="TriangleE" type="CollisionPolygon2D" parent="." unique_id=210012206]
+position = Vector2(-0.39993286, 3.0517578e-05)
+rotation = 4.712389
+scale = Vector2(14, 14)
+polygon = PackedVector2Array(-20, -12, 0, 21, 20, -12)
+disabled = true
+
+[node name="TriangleR" type="CollisionPolygon2D" parent="." unique_id=923273389]
+position = Vector2(-0.39993286, 3.0517578e-05)
+rotation = 1.5707964
+scale = Vector2(14, 14)
+polygon = PackedVector2Array(-20, -12, 0, 21, 20, -12)
+disabled = true
+
+[node name="Circle4" type="CollisionShape2D" parent="." unique_id=192695425]
+position = Vector2(-0.39993286, 3.0517578e-05)
+rotation = 1.5707964
+scale = Vector2(14, 14)
+shape = SubResource("CircleShape2D_3rewm")
+disabled = true
+
+[node name="Square3" type="CollisionShape2D" parent="." unique_id=587353793]
+position = Vector2(-0.3999939, 0)
+scale = Vector2(90, 90)
+shape = SubResource("RectangleShape2D_6stc8")
+disabled = true
+
+[node name="RectD" type="CollisionShape2D" parent="." unique_id=2121845943]
+position = Vector2(-0.3999939, 0)
+scale = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_omr18")
+disabled = true
+
+[node name="RectF" type="CollisionShape2D" parent="." unique_id=1525085038]
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_qxrq7")
+disabled = true
+
+[node name="Default" type="CollisionShape2D" parent="." unique_id=1426626260]
+shape = SubResource("CircleShape2D_nsqk1")
+disabled = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
