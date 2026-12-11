@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://dihfrncm3ouaq"]
 
 [ext_resource type="PackedScene" uid="uid://bb5a8m3xjb4ix" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bxqwytnlfr781" path="res://enemy.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://it6o7yqwkv0f" path="res://scripts/Waves/wave_manager.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://qfso4mfj8ybd" path="res://scripts/Waves/enemy_spawner.gd" id="4_1bvp3"]
 
 [node name="Main" type="Node2D" unique_id=1814732167]
 
 [node name="Player" parent="." unique_id=1796839944 instance=ExtResource("1_ig7tw")]
 position = Vector2(210, 330)
+
+[node name="Enemy" parent="." unique_id=209700674 instance=ExtResource("2_0xm2m")]
+
+[node name="WaveManager" type="Node" parent="." unique_id=222583588]
+script = ExtResource("3_h2yge")
+
+[node name="EnemySpawner" type="Node" parent="." unique_id=750019885]
+script = ExtResource("4_1bvp3")
