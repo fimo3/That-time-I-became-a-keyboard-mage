@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnwa57e4yyov"]
 
-[ext_resource type="Script" uid="uid://begsk2bdipcdu" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="Script" uid="uid://dunk4gf6t6x51" path="res://Scripts/enemy.gd" id="1_7k104"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rewm"]
 
@@ -14,10 +14,9 @@ fill_from = Vector2(0.37608695, 0.7782609)
 script = ExtResource("1_7k104")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=2137923545]
-position = Vector2(140, 153)
 shape = SubResource("RectangleShape2D_3rewm")
+disabled = true
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1402960000]
-position = Vector2(140, 152.99998)
 scale = Vector2(0.31249997, 0.31249997)
 texture = SubResource("GradientTexture2D_3rewm")
