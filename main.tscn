@@ -20,7 +20,7 @@ shape = SubResource("RectangleShape2D_3rewm")
 disabled = true
 
 [node name="Aoe" parent="." unique_id=1925548861 instance=ExtResource("2_0xm2m")]
-position = Vector2(2049, 838)
+position = Vector2(714, 391)
 
 [node name="Player" parent="." unique_id=1796839944 instance=ExtResource("1_ig7tw")]
 position = Vector2(1116, 319)

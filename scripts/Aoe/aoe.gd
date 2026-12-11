@@ -30,7 +30,7 @@ func aoeConst(_key: String) -> void:
 
 func _ready() -> void:
 	effect = Effect.new(2, "slowness", 5, Color(10,0,0))
-	aoeConst("C")
+	aoeConst("R")
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Enemy:
