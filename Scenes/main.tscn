@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dnwa57e4yyov" path="res://Scenes/enemy.tscn" id="5_kry3j"]
 [ext_resource type="Script" uid="uid://qfso4mfj8ybd" path="res://Scripts/Waves/enemy_spawner.gd" id="6_6bp64"]
 [ext_resource type="Script" uid="uid://it6o7yqwkv0f" path="res://Scripts/Waves/wave_manager.gd" id="7_344ge"]
+[ext_resource type="PackedScene" uid="uid://i7k4q07ne25o" path="res://Scenes/pause_menu.tscn" id="8_344ge"]
 
 [node name="Main" type="Node2D" unique_id=1814732167]
 script = ExtResource("1_8gbba")
@@ -26,3 +27,7 @@ script = ExtResource("6_6bp64")
 
 [node name="WaveManager" type="Node2D" parent="." unique_id=1500936760]
 script = ExtResource("7_344ge")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1355595274]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1560250963 instance=ExtResource("8_344ge")]
