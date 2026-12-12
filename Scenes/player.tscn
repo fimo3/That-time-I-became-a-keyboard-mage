@@ -1,17 +1,46 @@
 [gd_scene format=3 uid="uid://bb5a8m3xjb4ix"]
 
-[ext_resource type="Texture2D" uid="uid://cy88xpp8je2pg" path="res://icon.svg" id="1_4flbx"]
-[ext_resource type="Script" uid="uid://cqnuedtnia4dk" path="res://Scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://cqnuedtnia4dk" path="res://Scripts/Player/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://d0swotpdx5cf0" path="res://Assets/castle_wall3_top_down_view.png" id="2_cvnsp"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2bgkh"]
-size = Vector2(28, 28)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t5aa"]
+size = Vector2(89, 1949)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vgqql"]
+radius = 65.490456
 
 [node name="Player" type="Area2D" unique_id=1796839944]
+rotation = 3.1415927
 script = ExtResource("1_onrkg")
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1841745276]
-shape = SubResource("RectangleShape2D_2bgkh")
+[node name="CastleWall" type="Sprite2D" parent="." unique_id=1177577517]
+position = Vector2(-54, -3)
+texture = ExtResource("2_cvnsp")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1873409067]
-scale = Vector2(0.21875, 0.21875)
-texture = ExtResource("1_4flbx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=491630799]
+position = Vector2(-0.5, 15.5)
+shape = SubResource("RectangleShape2D_6t5aa")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=921230927]
+position = Vector2(-17, -323)
+shape = SubResource("CircleShape2D_vgqql")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1704317051]
+position = Vector2(-15, -609)
+shape = SubResource("CircleShape2D_vgqql")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=1396839957]
+position = Vector2(-15, -896)
+shape = SubResource("CircleShape2D_vgqql")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="." unique_id=1300402928]
+position = Vector2(-16, 639)
+shape = SubResource("CircleShape2D_vgqql")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="." unique_id=398796901]
+position = Vector2(-16, 928)
+shape = SubResource("CircleShape2D_vgqql")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="." unique_id=428280185]
+position = Vector2(-15, 351)
+shape = SubResource("CircleShape2D_vgqql")

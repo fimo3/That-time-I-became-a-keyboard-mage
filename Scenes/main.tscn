@@ -4,11 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://bb5a8m3xjb4ix" path="res://Scenes/player.tscn" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://d3os35c5yg8r7" path="res://Scenes/spell.tscn" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://c7gdfwiqy0whr" path="res://Scenes/area_spell.tscn" id="4_kry3j"]
+[ext_resource type="PackedScene" uid="uid://dnwa57e4yyov" path="res://Scenes/enemy.tscn" id="5_kry3j"]
 
 [node name="Main" type="Node2D" unique_id=1814732167]
 script = ExtResource("1_8gbba")
 
 [node name="Player" parent="." unique_id=1796839944 instance=ExtResource("1_bo1nx")]
-position = Vector2(180, 0)
+position = Vector2(1137, 316)
+rotation = 0.0
+scale = Vector2(0.34, 0.34)
 spell_scene = ExtResource("3_jjvhh")
 area_spell_scene = ExtResource("4_kry3j")
+
+[node name="Enemy" parent="." unique_id=209700674 instance=ExtResource("5_kry3j")]
+position = Vector2(78, 227)
