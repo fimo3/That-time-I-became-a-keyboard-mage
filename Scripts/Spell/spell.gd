@@ -4,8 +4,10 @@ extends Area2D
 @export var lifetime = 5.0
 @export var default_impact_size = 64.0
 
+@onready var sprite = $AnimatedSprite2D
+
 var spell_data = {}
-var damage = 0.0
+var damage = 10.0
 var spell_effects = []
 var target: Node2D
 var target_position = Vector2.ZERO
@@ -33,29 +35,37 @@ func setup(data: Dictionary, spell_damage: float, effects: Array, target_node: N
 	if direction == Vector2.ZERO:
 		direction = Vector2.RIGHT
 	rotation = direction.angle()
-
-	var texture = SpellShapes.image_for(data.get("image_type", ""))
-	var sprite = get_node_or_null("Sprite2D")
-	if texture != null and sprite != null:
-		sprite.texture = texture
-
+	var image_type = data.get("image_type", "")
+	if sprite != null:
+		match image_type:
+			"ice", "frost":
+				play_spell_anim("shootIce")
+			"fire", "flame":
+				play_spell_anim("shootFire")
+			_:
+				sprite.stop()
+				sprite.visible = false
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)
-
+func play_spell_anim(anim_name: String) -> void:
+	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(anim_name):
+		push_warning("Missing animation: " + anim_name)
+		sprite.visible = false
+		return
+	sprite.visible = true
+	sprite.play(anim_name)
 func _physics_process(delta: float) -> void:
 	age += delta
 	if age >= lifetime:
 		queue_free()
 		return
-
 	if homing:
 		if not is_instance_valid(target) or target.is_dead or target in already_hit:
 			target = get_next_target()
 		if is_instance_valid(target):
 			target_position = target.global_position
 			direction = global_position.direction_to(target_position)
-
 	global_position += direction * speed * delta
 	rotation = direction.angle()
 
@@ -70,30 +80,24 @@ func hit_target(hit: Node2D) -> void:
 		return
 	if not hit.is_in_group("enemies") or hit in already_hit or hit.is_dead:
 		return
-
 	already_hit.append(hit)
 	hit_enemy(hit)
 	impact_burst(hit)
-
 	pierce_left -= 1
 	if pierce_left <= 0:
 		queue_free()
 
 func hit_enemy(enemy: Node2D) -> void:
 	enemy.receiveSpell(roundi(damage), spell_effects, damage_type, {"chain": chain})
-
 	if pushback > 0.0 and is_instance_valid(enemy) and not enemy.is_dead:
 		enemy.pushBack(pushback)
 
 func impact_burst(primary: Node2D) -> void:
 	var shapes = spell_data.get("areas", [])
 	var explosion_size = spell_data.get("explosion_radius", 0.0)
-
 	if shapes.is_empty() and explosion_size <= 0.0:
 		return
-
 	var burst_size = explosion_size if explosion_size > 0.0 else default_impact_size
-
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or enemy == primary or enemy in already_hit or enemy.is_dead:
 			continue
@@ -103,7 +107,6 @@ func impact_burst(primary: Node2D) -> void:
 func get_next_target() -> Node2D:
 	var nearest: Node2D = null
 	var nearest_distance = INF
-
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or enemy.is_dead or enemy in already_hit:
 			continue
@@ -111,5 +114,4 @@ func get_next_target() -> Node2D:
 		if distance < nearest_distance:
 			nearest = enemy
 			nearest_distance = distance
-
 	return nearest

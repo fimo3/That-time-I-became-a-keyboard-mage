@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnwa57e4yyov"]
 
-[ext_resource type="Script" uid="uid://dunk4gf6t6x51" path="res://scripts/EnemyEntities/enemy.gd" id="1_haro7"]
+[ext_resource type="Script" uid="uid://cvuvgc58mgd86" path="res://Scripts/EnemyEntities/enemy.gd" id="1_haro7"]
 [ext_resource type="Texture2D" uid="uid://b331vhwon0ybw" path="res://Assets/goblin_attack1.png" id="2_haro7"]
 [ext_resource type="Texture2D" uid="uid://b8qwjssvfcc0t" path="res://Assets/goblin_attack2.png" id="3_56vhr"]
 [ext_resource type="Texture2D" uid="uid://gku6k7f02n86" path="res://Assets/goblin_walking1.png" id="4_ta2yt"]

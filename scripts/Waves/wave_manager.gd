@@ -1,13 +1,9 @@
 extends Node
 
 signal wave_started(wave_number: int)
-signal enemy_spawn_requested(wave_number: int, 
-speed_bonus: float, is_boss_wave: bool, 
-is_miniboss_wave: bool)
+signal enemy_spawn_requested(wave_number: int, speed_bonus: float, is_boss_wave: bool, is_miniboss_wave: bool)
+
 signal wave_finished_spawning(wave_number: int)
-
-
-# wave settings
 
 @export_group("Enemy Count")
 
@@ -25,17 +21,10 @@ signal wave_finished_spawning(wave_number: int)
 @export var boss_speed_increase: int = 9
 
 
-
-# wave data
-
 var current_wave: int = 0
 var speed_bonus: int = 0
 var wave_system_running: bool = false
 var next_wave_is_paused: bool = false
-
-
-
-# wave/enemy calculation
 
 func get_enemy_count(wave: int) -> int:
 	return starting_enemy_count + (wave - 1) * enemies_per_wave
@@ -45,10 +34,6 @@ func is_boss_wave(wave: int) -> bool:
 
 func is_miniboss_wave(wave: int) -> bool:
 	return wave % 10 == 0 and wave % 20 != 0
-
-
-
-# wave progresion
 
 func _ready() -> void:
 	start_wave_system()
@@ -93,11 +78,7 @@ func _run_wave(wave_number: int) -> void:
 		)
 		var random_delay = randf_range(0.0, 0.3)
 		await get_tree().create_timer(spawn_interval + random_delay).timeout
-
 	print("Finished spawning wave ", wave_number)
 	wave_finished_spawning.emit(wave_number)
-
-	# the next wave timer
 	await get_tree().create_timer(next_wave_delay).timeout
-
 	start_next_wave()

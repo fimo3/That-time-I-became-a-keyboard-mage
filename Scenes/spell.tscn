@@ -37,6 +37,11 @@ region = Rect2(224, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nsqk1"]
 animations = [{
+"frames": [],
+"loop": 1,
+"name": &"shootFire",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_iklnv")
@@ -63,7 +68,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_3h74i")
 }],
 "loop": 1,
-"name": &"shoot",
+"name": &"shootIce",
 "speed": 5.0
 }]
 
@@ -78,8 +83,7 @@ script = ExtResource("1")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1943681379]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_nsqk1")
-animation = &"shoot"
-frame_progress = 0.8090972
+animation = &"shootIce"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=841720063]
 position = Vector2(1.25, 0)
