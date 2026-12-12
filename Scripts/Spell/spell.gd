@@ -19,6 +19,8 @@ var homing = true
 var chain = false
 var pushback = 0.0
 var age = 0.0
+var shoot_anim = ""
+var pending_name = ""
 
 func setup(data: Dictionary, spell_damage: float, effects: Array, target_node: Node2D, target_pos: Vector2, angle_offset: float = 0.0) -> void:
 	spell_data = data.duplicate(true)
@@ -35,26 +37,54 @@ func setup(data: Dictionary, spell_damage: float, effects: Array, target_node: N
 	if direction == Vector2.ZERO:
 		direction = Vector2.RIGHT
 	rotation = direction.angle()
-	var image_type = data.get("image_type", "")
-	if sprite != null:
-		match image_type:
-			"ice", "frost":
-				play_spell_anim("shootIce")
-			"fire", "flame":
-				play_spell_anim("shootFire")
-			_:
-				sprite.stop()
-				sprite.visible = false
+
+	var spell_name = data.get("name", data.get("spell_name", ""))
+	if is_node_ready():
+		shoot_anim = find_shoot_anim(spell_name)
+		play_shoot()
+	else:
+		pending_name = spell_name
+
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)
-func play_spell_anim(anim_name: String) -> void:
-	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(anim_name):
-		push_warning("Missing animation: " + anim_name)
-		sprite.visible = false
+	if pending_name != "":
+		shoot_anim = find_shoot_anim(pending_name)
+	play_shoot()
+
+# "magic missile" -> "shootMagicMissile", "fire" -> "shootFire"
+func shoot_anim_name(spell_name: String) -> String:
+	var result = "shoot"
+	for word in spell_name.split(" "):
+		result += word.capitalize()
+	return result
+
+# "fire + light" -> tries shootFireLight, then shootFire, then shootLight
+func find_shoot_anim(spell_name: String) -> String:
+	if spell_name == "" or sprite == null or sprite.sprite_frames == null:
+		return ""
+
+	var candidates = []
+	var cleaned = spell_name.replace("+", " ")
+	candidates.append(shoot_anim_name(cleaned))
+
+	for part in spell_name.split("+"):
+		var trimmed = part.strip_edges()
+		if trimmed != "":
+			candidates.append(shoot_anim_name(trimmed))
+
+	for anim in candidates:
+		if sprite.sprite_frames.has_animation(anim):
+			return anim
+
+	push_warning("No shoot animation found for: '" + spell_name + "'")
+	return ""
+
+func play_shoot() -> void:
+	if sprite == null or sprite.sprite_frames == null or shoot_anim == "":
 		return
-	sprite.visible = true
-	sprite.play(anim_name)
+	sprite.play(shoot_anim)
+
 func _physics_process(delta: float) -> void:
 	age += delta
 	if age >= lifetime:
@@ -96,7 +126,11 @@ func impact_burst(primary: Node2D) -> void:
 	var shapes = spell_data.get("areas", [])
 	var explosion_size = spell_data.get("explosion_radius", 0.0)
 	if shapes.is_empty() and explosion_size <= 0.0:
-		return
+		return # no area and no explosion: plain single shot
+
+	if shapes.is_empty():
+		shapes = ["circle"] # explosion with no area selected
+
 	var burst_size = explosion_size if explosion_size > 0.0 else default_impact_size
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or enemy == primary or enemy in already_hit or enemy.is_dead:
