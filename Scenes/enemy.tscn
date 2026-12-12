@@ -37,6 +37,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("6_vt4ob")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_m4x7e")
 }],
 "loop": 1,
 "name": &"Goblin_Walk",
@@ -83,4 +86,5 @@ shape = SubResource("RectangleShape2D_3rewm")
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=2145649528]
 scale = Vector2(0.05, 0.05)
 sprite_frames = SubResource("SpriteFrames_3rewm")
-animation = &"Goblin_Attack"
+animation = &"Goblin_Walk"
+frame_progress = 0.9131248
