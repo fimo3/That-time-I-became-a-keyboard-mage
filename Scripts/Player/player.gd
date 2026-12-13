@@ -47,22 +47,22 @@ var spell_target = {"5T":"target first enemy", "T5":"target first enemy", "6Y":"
 var spell_modifier = {"GB":"chain", "BG":"chain", "HN":"multishot", "NH":"multishot", "JJ":"delayed"}
 
 var spell_data = {
-	"magic missile":{"damage":1.0, "effects":[], "delivery":"projectile"},
-	"earth":{"damage":1.0, "effects":[], "delivery":"projectile"},
-	"fire":{"damage":1.0, "effects":["aflame"], "delivery":"projectile"},
-	"light":{"damage":1.0, "effects":[], "delivery":"projectile"},
-	"gas":{"damage":1.0, "effects":[], "delivery":"area", "radius":80.0, "spread":true},
-	"lightning":{"damage":1.0, "effects":["electrified"], "delivery":"projectile", "damage_type":"electric"},
+	"magic missile":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"earth":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"fire":{"damage":10.0, "effects":["aflame"], "delivery":"projectile"},
+	"light":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"gas":{"damage":10.0, "effects":[], "delivery":"area", "radius":80.0, "spread":true},
+	"lightning":{"damage":10.0, "effects":["electrified"], "delivery":"projectile", "damage_type":"electric"},
 	"teleport":{"damage":0.0, "effects":[], "delivery":"utility"},
-	"metal":{"damage":1.0, "effects":[], "delivery":"projectile"},
+	"metal":{"damage":10.0, "effects":[], "delivery":"projectile"},
 	"repair":{"damage":0.0, "effects":[], "delivery":"utility", "heal":20.0, "heal_time":10.0},
-	"ice":{"damage":1.0, "effects":["frost"], "delivery":"projectile"},
-	"boulder":{"damage":1.0, "effects":[], "delivery":"projectile"},
-	"water":{"damage":1.0, "effects":["wet"], "delivery":"projectile", "damage_type":"water"},
-	"dark":{"damage":1.0, "effects":[], "delivery":"projectile"},
-	"wind":{"damage":1.0, "effects":[], "delivery":"area", "radius":96.0, "duration":0.3, "pushback":3.0},
-	"nature":{"damage":1.0, "effects":["thorns"], "delivery":"area", "echo_hits":1, "echo_multiplier":0.25},
-	"crystal":{"damage":1.0, "effects":[], "delivery":"projectile"}
+	"ice":{"damage":10.0, "effects":["frost"], "delivery":"projectile"},
+	"boulder":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"water":{"damage":10.0, "effects":["wet"], "delivery":"projectile", "damage_type":"water"},
+	"dark":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"wind":{"damage":10.0, "effects":[], "delivery":"area", "radius":96.0, "duration":0.3, "pushback":3.0},
+	"nature":{"damage":10.0, "effects":["thorns"], "delivery":"area", "echo_hits":1, "echo_multiplier":0.25},
+	"crystal":{"damage":10.0, "effects":[], "delivery":"projectile"}
 }
 
 var combination_data = {
@@ -358,10 +358,9 @@ func run_cast(cast: Dictionary) -> bool:
 	if delivery != "utility":
 		var target = get_spell_target(cast["target_mode"])
 		if is_instance_valid(target):
-			if delivery == "area":
-				cast_area_spell(data, damage, cast["effects"], target, multishot)
-			else:
-				cast_projectile(data, damage, cast["effects"], target, multishot)
+			# every damaging spell is a single-target projectile first;
+			# area spells and spells with an area key spawn their area on hit (see spell.gd)
+			cast_projectile(data, damage, cast["effects"], target, multishot)
 			fired = true
 		else:
 			print("No enemies to target")
@@ -369,6 +368,7 @@ func run_cast(cast: Dictionary) -> bool:
 		cast_utility(utility_name, data, cast["target_mode"])
 		fired = true
 	return fired
+
 func cast_projectile(data: Dictionary, damage: float, spell_effects: Array, target: Node2D, multishot: bool) -> void:
 	if spell_scene == null:
 		push_warning("Assign Spell.tscn to spell_scene in the Inspector")
@@ -384,37 +384,18 @@ func cast_projectile(data: Dictionary, damage: float, spell_effects: Array, targ
 				launch.call()
 			else:
 				get_tree().create_timer(g * MULTISHOT_STAGGER).timeout.connect(launch)
+
 func spawn_projectile(data: Dictionary, damage: float, spell_effects: Array, target: Node2D, offset_index: float, spread: float) -> void:
 	if is_dead || spell_scene == null:
 		return
 	var spell = spell_scene.instantiate()
 	get_tree().current_scene.add_child(spell)
 	spell.global_position = global_position + Vector2(0, offset_index * 14.0)
+	spell.area_scene = area_spell_scene # must be set before setup()
 	var target_pos = global_position + Vector2(300, 0)
 	if is_instance_valid(target):
 		target_pos = target.global_position
 	spell.setup(data, damage, spell_effects, target, target_pos, offset_index * spread)
-
-func cast_area_spell(data: Dictionary, damage: float, spell_effects: Array, target: Node2D, multishot: bool) -> void:
-	if area_spell_scene == null:
-		push_warning("Assign AreaSpell.tscn to area_spell_scene in the Inspector")
-		return
-	var cast_position = target.global_position
-	var repeats = MULTISHOT_COUNT if multishot else 1
-	for i in range(repeats):
-		var spawn = spawn_area.bind(data, damage, spell_effects, cast_position)
-		if i == 0:
-			spawn.call()
-		else:
-			get_tree().create_timer(i * MULTISHOT_STAGGER).timeout.connect(spawn)
-
-func spawn_area(data: Dictionary, damage: float, spell_effects: Array, cast_position: Vector2) -> void:
-	if is_dead || area_spell_scene == null:
-		return
-	var area = area_spell_scene.instantiate()
-	get_tree().current_scene.add_child(area)
-	area.global_position = cast_position
-	area.setup(data, damage, spell_effects)
 
 func cast_utility(utility_name: String, data: Dictionary, target_mode: String) -> void:
 	match utility_name:
@@ -493,11 +474,13 @@ func hurt(dmg: int) -> void:
 	if hp <= 0:
 		is_dead = true
 		died.emit()
+
 func heal(amount: int) -> void:
 	if is_dead:
 		return
 	hp = min(max_hp, hp + amount)
 	print("Player HP: ", hp, "/", max_hp, " | Overshield: ", overshield, " | XP: ", xp)
+
 func gainXP(amount: int) -> void:
 	xp += amount
 	print("Player HP: ", hp, "/", max_hp, " | Overshield: ", overshield, " | XP: ", xp)

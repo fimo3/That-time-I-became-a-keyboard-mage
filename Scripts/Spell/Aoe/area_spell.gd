@@ -27,6 +27,7 @@ var pushed = {}
 var visual_nodes = []
 var texture: Texture2D = null
 var collision_node: CollisionShape2D = null
+var skip_enemy_id = 0 # an enemy the projectile already damaged
 
 func setup(data: Dictionary, spell_damage: float, effects: Array) -> void:
 	spell_data = data.duplicate(true)
@@ -42,6 +43,7 @@ func setup(data: Dictionary, spell_damage: float, effects: Array) -> void:
 	pushback = data.get("pushback", 0.0)
 	echo_hits = data.get("echo_hits", 0)
 	echo_multiplier = data.get("echo_multiplier", 0.0)
+	skip_enemy_id = data.get("skip_enemy_id", 0)
 	texture = SpellShapes.image_for(data.get("image_type", ""))
 	if data.get("spread", false):
 		spreading = true
@@ -124,7 +126,7 @@ func texture_uv(points: PackedVector2Array) -> PackedVector2Array:
 	return result
 
 func contains_point(world_position: Vector2) -> bool:
-	return SpellShapes.contains_any(shapes, world_position - global_position, area_size)
+	return SpellShapes.contains_any(get_shape_list(), world_position - global_position, area_size)
 
 func _process(delta: float) -> void:
 	if spreading and area_size < max_size:
@@ -156,8 +158,10 @@ func damage_enemies() -> void:
 			continue
 		if not contains_point(enemy.global_position):
 			continue
+		if enemy.get_instance_id() == skip_enemy_id:
+			continue
 		enemy.receiveSpell(roundi(damage), spell_effects, damage_type, {"chain": chain, "source": self})
-		if pushback > 0.0 and not enemy.is_dead:
+		if pushback > 0.0 and is_instance_valid(enemy) and not enemy.is_dead:
 			var id = enemy.get_instance_id()
 			if not pushed.has(id):
 				pushed[id] = true
