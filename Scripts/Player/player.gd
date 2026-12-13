@@ -50,22 +50,22 @@ var spell_target = {"5T":"target first enemy", "T5":"target first enemy", "6Y":"
 var spell_modifier = {"GB":"chain", "BG":"chain", "HN":"multishot", "NH":"multishot", "JJ":"delayed"}
 
 var spell_data = {
-	"magic missile":{"damage":10.0, "effects":[], "delivery":"projectile"},
-	"earth":{"damage":10.0, "effects":[], "delivery":"projectile"},
-	"fire":{"damage":10.0, "effects":["aflame"], "delivery":"projectile"},
-	"light":{"damage":10.0, "effects":[], "delivery":"projectile"},
-	"gas":{"damage":10.0, "effects":[], "delivery":"area", "radius":80.0, "spread":true},
-	"lightning":{"damage":10.0, "effects":["electrified"], "delivery":"projectile", "damage_type":"electric"},
+	"magic missile":{"damage":1.0, "effects":[], "delivery":"projectile"},
+	"earth":{"damage":1.0, "effects":[], "delivery":"projectile"},
+	"fire":{"damage":1.0, "effects":["aflame"], "delivery":"projectile"},
+	"light":{"damage":1.0, "effects":[], "delivery":"projectile"},
+	"gas":{"damage":1.0, "effects":[], "delivery":"area", "radius":80.0, "spread":true},
+	"lightning":{"damage":1.0, "effects":["electrified"], "delivery":"projectile", "damage_type":"electric"},
 	"teleport":{"damage":0.0, "effects":[], "delivery":"utility"},
-	"metal":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"metal":{"damage":1.0, "effects":[], "delivery":"projectile"},
 	"repair":{"damage":0.0, "effects":[], "delivery":"utility", "heal":20.0, "heal_time":10.0},
-	"ice":{"damage":10.0, "effects":["frost"], "delivery":"projectile"},
-	"boulder":{"damage":10.0, "effects":[], "delivery":"projectile"},
-	"water":{"damage":10.0, "effects":["wet"], "delivery":"projectile", "damage_type":"water"},
-	"dark":{"damage":10.0, "effects":[], "delivery":"projectile"},
-	"wind":{"damage":10.0, "effects":[], "delivery":"area", "radius":96.0, "duration":0.3, "pushback":3.0},
-	"nature":{"damage":10.0, "effects":["thorns"], "delivery":"area", "echo_hits":1, "echo_multiplier":0.25},
-	"crystal":{"damage":10.0, "effects":[], "delivery":"projectile"}
+	"ice":{"damage":1.0, "effects":["frost"], "delivery":"projectile"},
+	"boulder":{"damage":1.0, "effects":[], "delivery":"projectile"},
+	"water":{"damage":1.0, "effects":["wet"], "delivery":"projectile", "damage_type":"water"},
+	"dark":{"damage":1.0, "effects":[], "delivery":"projectile"},
+	"wind":{"damage":1.0, "effects":[], "delivery":"area", "radius":96.0, "duration":0.3, "pushback":3.0},
+	"nature":{"damage":1.0, "effects":["thorns"], "delivery":"area", "echo_hits":1, "echo_multiplier":0.25},
+	"crystal":{"damage":1.0, "effects":[], "delivery":"projectile"}
 }
 
 var combination_data = {
@@ -91,6 +91,27 @@ func _ready() -> void:
 	position.y = get_viewport_rect().size.y / 2
 	set_process_input(true)
 	print("Spell casting ready. Type a spell and press Enter/Space. Backspace deletes a letter, Delete clears the spell.")
+
+func upgrades() -> Node:
+	if not is_instance_valid(upgrade_manager):
+		upgrade_manager = get_tree().get_first_node_in_group("upgrade_manager")
+	return upgrade_manager
+
+func is_key_unlocked(letter: String) -> bool:
+	var manager = upgrades()
+	return manager == null or manager.is_key_unlocked(letter)
+
+func spell_bonus(table_name: String) -> float:
+	var manager = upgrades()
+	if manager == null:
+		return 0.0
+	var table = manager.get(table_name)
+	if table == null:
+		return 0.0
+	var total = 0.0
+	for type_name in selected_types:
+		total += table.get(type_name, 0.0)
+	return total
 
 func _input(event: InputEvent) -> void:
 	if is_dead:
@@ -128,6 +149,9 @@ func _input(event: InputEvent) -> void:
 		key = event.keycode
 	var letter = get_key_string(key)
 	if not is_valid_letter(letter):
+		return
+	if not is_key_unlocked(letter):
+		print("Key locked: ", letter)
 		return
 	if not spell_typing:
 		spell_typing = true
@@ -190,9 +214,10 @@ func process_healing(delta: float) -> void:
 		heal(whole)
 
 func process_regen(delta: float) -> void:
-	if is_dead or upgrade_manager == null:
+	var manager = upgrades()
+	if is_dead or manager == null:
 		return
-	var rate = upgrade_manager.hp_regen_per_second
+	var rate = manager.hp_regen_per_minute / 60.0
 	if rate <= 0.0 or hp >= max_hp:
 		return
 	regen_accum += rate * delta
@@ -203,21 +228,6 @@ func process_regen(delta: float) -> void:
 
 func start_heal(total: float, seconds: float) -> void:
 	heal_queue.append({"rate": total / seconds, "time": seconds})
-
-
-func is_spell_unlocked(spell_name: String) -> bool:
-	return upgrade_manager == null or spell_name in upgrade_manager.unlocked_spells
-
-func spell_bonus(table_name: String) -> float:
-	if upgrade_manager == null:
-		return 0.0
-	var table = upgrade_manager.get(table_name)
-	if table == null:
-		return 0.0
-	var total = 0.0
-	for type_name in selected_types:
-		total += table.get(type_name, 0.0)
-	return total
 
 func process_spell() -> void:
 	selected_types.clear()
@@ -247,11 +257,8 @@ func process_spell() -> void:
 		var key = letters_pressed[i]
 
 		if spell_types.has(key):
-			var type_name = spell_types[key]
-			if not is_spell_unlocked(type_name):
-				print("Spell locked: ", type_name)
-			elif selected_types.size() < 2 && type_name not in selected_types:
-				selected_types.append(type_name)
+			if selected_types.size() < 2 && spell_types[key] not in selected_types:
+				selected_types.append(spell_types[key])
 		elif spell_casting_area.has(key):
 			if selected_areas.size() < 2 && spell_casting_area[key] not in selected_areas:
 				selected_areas.append(spell_casting_area[key])
@@ -300,7 +307,6 @@ func cast_spell() -> void:
 
 	data["modifier"] = selected_modifier
 	data["areas"] = selected_areas.duplicate()
-	data["duration_multiplier"] = data.get("duration_multiplier", 1.0) * (1.0 + spell_bonus("spell_duration_bonus"))
 
 	var cast = {
 		"data": data,
@@ -384,7 +390,7 @@ func merge_without_combo() -> Dictionary:
 		merged["echo_hits"] = echo_hits
 		merged["echo_multiplier"] = echo_multiplier
 	return merged
-	
+
 func run_cast(cast: Dictionary) -> bool:
 	var data = cast["data"]
 	var multishot = cast["modifier"] == "multishot"
@@ -418,19 +424,19 @@ func cast_projectile(data: Dictionary, damage: float, spell_effects: Array, targ
 				launch.call()
 			else:
 				get_tree().create_timer(g * MULTISHOT_STAGGER).timeout.connect(launch)
-				
+
 func spawn_projectile(data: Dictionary, damage: float, spell_effects: Array, target: Node2D, offset_index: float, spread: float) -> void:
 	if is_dead || spell_scene == null:
 		return
 	var spell = spell_scene.instantiate()
 	get_tree().current_scene.add_child(spell)
 	spell.global_position = global_position + Vector2(0, offset_index * 14.0)
-	spell.area_scene = area_spell_scene 
+	spell.area_scene = area_spell_scene
 	var target_pos = global_position + Vector2(300, 0)
 	if is_instance_valid(target):
 		target_pos = target.global_position
 	spell.setup(data, damage, spell_effects, target, target_pos, offset_index * spread)
-	
+
 func cast_utility(utility_name: String, data: Dictionary, target_mode: String) -> void:
 	match utility_name:
 		"repair":
@@ -446,7 +452,7 @@ func cast_utility(utility_name: String, data: Dictionary, target_mode: String) -
 			print("Player HP: ", hp, "/", max_hp, " | Overshield: ", overshield, " | XP: ", xp)
 		"teleport":
 			teleport_enemies(data, target_mode)
-			
+
 func teleport_enemies(data: Dictionary, target_mode: String) -> void:
 	var areas = data.get("areas", [])
 	var center = get_spell_target(target_mode)
@@ -461,8 +467,8 @@ func teleport_enemies(data: Dictionary, target_mode: String) -> void:
 		positions.append(enemy.global_position)
 	positions.shuffle()
 	for i in range(pool.size()):
-			pool[i].teleportTo(positions[i])
-		
+		pool[i].teleportTo(positions[i])
+
 func alive_enemies() -> Array:
 	var result = []
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -474,6 +480,7 @@ func alive_enemies() -> Array:
 			continue
 		result.append(enemy)
 	return result
+
 func get_spell_target(mode: String) -> Node2D:
 	var valid_enemies = alive_enemies()
 	if valid_enemies.is_empty():
@@ -493,7 +500,7 @@ func get_spell_target(mode: String) -> Node2D:
 			return valid_enemies.front()
 		_:
 			return valid_enemies.pick_random()
-			
+
 func hurt(dmg: int) -> void:
 	if is_dead:
 		return
@@ -507,17 +514,17 @@ func hurt(dmg: int) -> void:
 	if hp <= 0:
 		is_dead = true
 		died.emit()
-	
+
 func heal(amount: int) -> void:
 	if is_dead:
 		return
 	hp = min(max_hp, hp + amount)
 	print("Player HP: ", hp, "/", max_hp, " | Overshield: ", overshield, " | XP: ", xp)
-	
+
 func gainXP(amount: int) -> void:
 	xp += amount
 	xp_gained.emit(amount)
 	print("Player HP: ", hp, "/", max_hp, " | Overshield: ", overshield, " | XP: ", xp)
-	
+
 func is_valid_letter(letter: String) -> bool:
 	return spell_types.has(letter) || spell_casting_area.has(letter) || spell_effect.has(letter) || spell_target_keys.has(letter) || spell_modifier_keys.has(letter)

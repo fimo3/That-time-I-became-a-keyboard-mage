@@ -1,4 +1,5 @@
 extends Node
+
 signal enemy_escaped
 
 @export_group("Enemy Scenes")
@@ -11,65 +12,38 @@ signal enemy_escaped
 @export var miniboss_scale: Vector2 = Vector2(1.0, 1.0)
 @export var boss_scale: Vector2 = Vector2(4.0, 4.0)
 @export var spawn_width: float = -50.0
-@onready var wave_manager = get_parent().get_node("WaveManager")
 
+@onready var wave_manager = get_parent().get_node("WaveManager")
 
 var spawned_enemies: Array[CharacterBody2D] = []
 var last_special_wave_spawned: int = -1
 
+
 func _ready() -> void:
 	wave_manager.enemy_spawn_requested.connect(_on_enemy_spawn_requested)
-	
-func _on_enemy_spawn_requested(
-	wave_number: int,
-	speed_bonus: int,
-	is_boss_wave: bool,
-	is_miniboss_wave: bool
-) -> void:
-	spawn_regular_enemy(speed_bonus)
-	if wave_number != last_special_wave_spawned:
-		if is_boss_wave:
-			spawn_special_enemy("boss", speed_bonus)
-			last_special_wave_spawned = wave_number
-		elif is_miniboss_wave:
-			spawn_special_enemy("miniboss", speed_bonus)
-			last_special_wave_spawned = wave_number
 
 
-func spawn_regular_enemy(speed_bonus: int) -> void:
-	var enemy = enemy_scene.instantiate()
+func _on_enemy_spawn_requested(wave_number: int, speed_bonus: int, is_boss_wave: bool, is_miniboss_wave: bool) -> void:
+	_spawn_enemy(enemy_scene, enemy_scale, speed_bonus)
+	if wave_number == last_special_wave_spawned:
+		return
+	if is_boss_wave:
+		_spawn_enemy(boss_scene, boss_scale, speed_bonus)
+		last_special_wave_spawned = wave_number
+	elif is_miniboss_wave:
+		_spawn_enemy(miniboss_scene, miniboss_scale, speed_bonus)
+		last_special_wave_spawned = wave_number
+
+
+func _spawn_enemy(scene: PackedScene, scale_value: Vector2, speed_bonus: int) -> void:
+	var enemy = scene.instantiate()
+	var screen_height = get_viewport().get_visible_rect().size.y
+	enemy.scale = scale_value
+	enemy.position = Vector2(spawn_width, randf_range(0.0, screen_height))
+	enemy.add_speed_bonus(speed_bonus)
+	spawned_enemies.append(enemy)
 	get_parent().add_child.call_deferred(enemy)
-	enemy.add_speed_bonus(speed_bonus)
-	spawned_enemies.append(enemy)
-	enemy.scale = enemy_scale
-	var screen_height = get_viewport().get_visible_rect().size.y
-	enemy.position = Vector2(
-		spawn_width,
-		randf_range(0.0, screen_height)
-	)
 
-func spawn_special_enemy(enemy_type: String, speed_bonus: int) -> void:
-	var selected_scene: PackedScene
-	var selected_scale: Vector2
-	match enemy_type:
-		"boss":
-			selected_scene = boss_scene
-			selected_scale = boss_scale
-		"miniboss":
-			selected_scene = miniboss_scene
-			selected_scale = miniboss_scale
-	var enemy = selected_scene.instantiate()
-	
-	get_parent().add_child(enemy)
-	enemy.add_speed_bonus(speed_bonus)
-	spawned_enemies.append(enemy)
-	enemy.scale = selected_scale
-	var screen_height = get_viewport().get_visible_rect().size.y
-	
-	enemy.position = Vector2(
-		spawn_width,
-		randf_range(0.0, screen_height)
-	)
 
 func _physics_process(_delta: float) -> void:
 	var screen_width = get_viewport().get_visible_rect().size.x
@@ -77,8 +51,9 @@ func _physics_process(_delta: float) -> void:
 		var enemy = spawned_enemies[i]
 		if not is_instance_valid(enemy):
 			spawned_enemies.remove_at(i)
+		elif not enemy.is_inside_tree():
+			continue
 		elif enemy.global_position.x > screen_width:
 			enemy_escaped.emit()
 			enemy.queue_free()
-			print("Escaped enemy!")
 			spawned_enemies.remove_at(i)

@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bn4lh1sgcwmqa"
-path="res://.godot/imported/NewRocker-Regular.ttf-e449d06b8ec2004410cada05bd1eccd3.fontdata"
+path="res://.godot/imported/NewRocker-Regular.ttf-2cffe7e74933ffce35533bc0790e2bb2.fontdata"
 
 [deps]
 
-source_file="res://NewRocker-Regular.ttf"
-dest_files=["res://.godot/imported/NewRocker-Regular.ttf-e449d06b8ec2004410cada05bd1eccd3.fontdata"]
+source_file="res://Assets/NewRocker-Regular.ttf"
+dest_files=["res://.godot/imported/NewRocker-Regular.ttf-2cffe7e74933ffce35533bc0790e2bb2.fontdata"]
 
 [params]
 

@@ -56,7 +56,6 @@ func is_miniboss_wave(wave: int) -> bool:
 
 func _wave_loop() -> void:
 	while running:
-		# wait here while paused, check every frame
 		while paused and running:
 			await get_tree().process_frame
 		if not running:
@@ -75,10 +74,8 @@ func _run_wave(wave: int) -> void:
 
 	if boss:
 		speed_bonus += boss_speed_increase
-		print("Boss wave!")
 	elif miniboss:
 		speed_bonus += miniboss_speed_increase
-		print("Mini-boss wave!")
 
 	var count := get_enemy_count(wave)
 	print("Wave %d: %d enemies, speed bonus %d" % [wave, count, speed_bonus])

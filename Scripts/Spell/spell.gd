@@ -3,9 +3,8 @@ extends Area2D
 @export var speed = 500.0
 @export var lifetime = 5.0
 @export var default_impact_size = 64.0
-@export var hit_radius = 24.0 # distance check, works even if collision layers are wrong
+@export var hit_radius = 24.0
 
-# animations that don't follow the automatic naming (spell name -> your animation name)
 const ANIM_ALIASES = {
 	"shootMagicMissile": "shootMagicMissle",
 }
@@ -43,11 +42,10 @@ func setup(data: Dictionary, spell_damage: float, effects: Array, target_node: N
 	chain = data.get("modifier", "") == "chain"
 	pushback = data.get("pushback", 0.0)
 
-	# area spells, and any spell with an area key, spawn an area where they hit
 	var has_areas = not data.get("areas", []).is_empty()
 	area_on_hit = area_scene != null and (data.get("delivery", "projectile") == "area" or has_areas)
 	if area_on_hit:
-		pushback = 0.0 # the area applies the pushback instead
+		pushback = 0.0
 
 	direction = global_position.direction_to(target_position).rotated(angle_offset)
 	if direction == Vector2.ZERO:
@@ -68,14 +66,12 @@ func _ready() -> void:
 		shoot_anim = find_shoot_anim(pending_name)
 	play_shoot()
 
-# "magic missile" -> "shootMagicMissile", "fire" -> "shootFire"
 func shoot_anim_name(spell_name: String) -> String:
 	var result = "shoot"
 	for word in spell_name.split(" "):
 		result += word.capitalize()
 	return result
 
-# "fire+light" -> tries shootFireLight, then shootFire, then shootLight
 func find_shoot_anim(spell_name: String) -> String:
 	if spell_name == "" or sprite == null or sprite.sprite_frames == null:
 		return ""
@@ -117,7 +113,6 @@ func _physics_process(delta: float) -> void:
 	rotation = direction.angle()
 	check_proximity_hits()
 
-# guarantees a hit when the projectile reaches an enemy, whatever the collision layers are
 func check_proximity_hits() -> void:
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if is_queued_for_deletion():
@@ -156,11 +151,10 @@ func hit_target(hit: Node2D) -> void:
 func spawn_hit_area(pos: Vector2, hit_id: int) -> void:
 	var area_data = spell_data.duplicate(true)
 	if area_data.get("delivery", "projectile") != "area":
-		# projectile spell with an area key: a one-tick burst around the hit
 		var explosion_size = area_data.get("explosion_radius", 0.0)
 		area_data["radius"] = explosion_size if explosion_size > 0.0 else default_impact_size
 		area_data["duration"] = 0.2
-		area_data["skip_enemy_id"] = hit_id # the projectile already damaged this enemy
+		area_data["skip_enemy_id"] = hit_id
 	var area = area_scene.instantiate()
 	get_tree().current_scene.add_child(area)
 	area.global_position = pos
@@ -175,10 +169,10 @@ func impact_burst(primary: Node2D) -> void:
 	var shapes = spell_data.get("areas", [])
 	var explosion_size = spell_data.get("explosion_radius", 0.0)
 	if shapes.is_empty() and explosion_size <= 0.0:
-		return # plain single shot
+		return
 
 	if shapes.is_empty():
-		shapes = ["circle"] # explosion with no area selected
+		shapes = ["circle"]
 
 	var burst_size = explosion_size if explosion_size > 0.0 else default_impact_size
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -197,4 +191,4 @@ func get_next_target() -> Node2D:
 		if distance < nearest_distance:
 			nearest = enemy
 			nearest_distance = distance
-	return nearest
+	return nearest	
