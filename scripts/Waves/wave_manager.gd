@@ -1,17 +1,6 @@
 extends Node
 
 signal wave_started(wave_number: int)
-signal enemy_spawn_requested(wave_number: int, speed_bonus: float, is_boss_wave: bool, is_miniboss_wave: bool)
-signal wave_finished_spawning(wave_number: int)
-
-@export var starting_enemy_count: int = 5
-@export var enemies_per_wave: int = 3
-@export var spawn_interval: float = 0.1
-@export var next_wave_delay: float = 5
-@export var miniboss_speed_increase: int = 4
-@export var boss_speed_increase: int = 9
-
-@onready var waveTextCounter=$"../WaveCounter"
 signal enemy_spawn_requested(wave_number: int, speed_bonus: int, is_boss_wave: bool, is_miniboss_wave: bool)
 signal wave_finished_spawning(wave_number: int)
 
@@ -29,6 +18,8 @@ signal wave_finished_spawning(wave_number: int)
 @export var boss_every: int = 20
 @export var miniboss_speed_increase: int = 4
 @export var boss_speed_increase: int = 9
+
+@onready var wave_text_counter: Label = get_node_or_null("../WaveCounter")
 
 var current_wave: int = 0
 var speed_bonus: int = 0
@@ -65,6 +56,7 @@ func is_miniboss_wave(wave: int) -> bool:
 
 func _wave_loop() -> void:
 	while running:
+		# wait here while paused, check every frame
 		while paused and running:
 			await get_tree().process_frame
 		if not running:
@@ -73,10 +65,8 @@ func _wave_loop() -> void:
 		current_wave += 1
 		await _run_wave(current_wave)
 
-func start_next_wave() -> void:
-	current_wave += 1
-	waveTextCounter.text = "Wave " + str(current_wave)
-	_run_wave(current_wave)
+		if running:
+			await get_tree().create_timer(next_wave_delay).timeout
 
 
 func _run_wave(wave: int) -> void:
@@ -85,13 +75,16 @@ func _run_wave(wave: int) -> void:
 
 	if boss:
 		speed_bonus += boss_speed_increase
-		print("Boss spawned!")
+		print("Boss wave!")
 	elif miniboss:
 		speed_bonus += miniboss_speed_increase
-		print("Mini-Boss spawned!")
+		print("Mini-boss wave!")
 
 	var count := get_enemy_count(wave)
 	print("Wave %d: %d enemies, speed bonus %d" % [wave, count, speed_bonus])
+
+	if wave_text_counter != null:
+		wave_text_counter.text = "WAVE " + str(wave)
 	wave_started.emit(wave)
 
 	for i in range(count):
