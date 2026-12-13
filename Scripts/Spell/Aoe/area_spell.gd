@@ -8,7 +8,7 @@ const SPREAD_TIME = 2.0
 @export var default_radius = 64.0
 
 var spell_data = {}
-var damage = 0.0
+var damage = 10.0
 var spell_effects = []
 var duration = 0.0
 var area_size = 64.0
@@ -26,6 +26,8 @@ var echo_multiplier = 0.0
 var pushed = {}
 var visual_nodes = []
 var texture: Texture2D = null
+var collision_node: CollisionShape2D = null
+var skip_enemy_id = 0 # an enemy the projectile already damaged
 
 func setup(data: Dictionary, spell_damage: float, effects: Array) -> void:
 	spell_data = data.duplicate(true)
@@ -41,16 +43,17 @@ func setup(data: Dictionary, spell_damage: float, effects: Array) -> void:
 	pushback = data.get("pushback", 0.0)
 	echo_hits = data.get("echo_hits", 0)
 	echo_multiplier = data.get("echo_multiplier", 0.0)
+	skip_enemy_id = data.get("skip_enemy_id", 0)
 	texture = SpellShapes.image_for(data.get("image_type", ""))
 	if data.get("spread", false):
 		spreading = true
 		area_size = max_size * SPREAD_START
 		var spread_time = SPREAD_TIME / data.get("spread_multiplier", 1.0)
 		spread_rate = max_size * (1.0 - SPREAD_START) / spread_time
-		
+
 	if echo_hits > 0:
 		add_to_group("echo_zones")
-		
+
 	if is_node_ready():
 		build_visuals()
 
@@ -63,19 +66,33 @@ func get_shape_list() -> Array:
 		return ["circle"]
 	return shapes
 
+func _make_visual() -> Polygon2D:
+	var p = Polygon2D.new()
+	p.color = Color(1, 1, 1, 0.5)
+	add_child(p)
+	return p
+
+func _get_collision_node() -> CollisionShape2D:
+	if collision_node != null and is_instance_valid(collision_node):
+		return collision_node
+	var existing = get_node_or_null("Default")
+	if existing is CollisionShape2D:
+		collision_node = existing
+	else:
+		collision_node = CollisionShape2D.new()
+		add_child(collision_node)
+	return collision_node
+
 func build_visuals() -> void:
 	var shape_list = get_shape_list()
-	for i in range(1, visual_nodes.size()):
-		visual_nodes[i].queue_free()
+	for v in visual_nodes:
+		if is_instance_valid(v):
+			v.queue_free()
 	visual_nodes.clear()
-	
-	var main_visual = $Visual
-	visual_nodes.append(main_visual)
-	for i in range(1, shape_list.size()):
-		var extra = main_visual.duplicate()
-		add_child(extra)
-		visual_nodes.append(extra)
-	
+
+	for i in range(shape_list.size()):
+		visual_nodes.append(_make_visual())
+
 	if texture != null:
 		for v in visual_nodes:
 			v.texture = texture
@@ -90,10 +107,10 @@ func update_polygons() -> void:
 		visual_nodes[i].polygon = points
 		if texture != null:
 			visual_nodes[i].uv = texture_uv(points)
-			
+
 	var collision_shape = ConvexPolygonShape2D.new()
 	collision_shape.set_point_cloud(SpellShapes.polygon(shape_list[0], area_size))
-	$CollisionShape2D.shape = collision_shape
+	_get_collision_node().shape = collision_shape
 
 func texture_uv(points: PackedVector2Array) -> PackedVector2Array:
 	var low = points[0]
@@ -109,23 +126,21 @@ func texture_uv(points: PackedVector2Array) -> PackedVector2Array:
 	return result
 
 func contains_point(world_position: Vector2) -> bool:
-	return SpellShapes.contains_any(shapes, world_position - global_position, area_size)
-	
-	
-	
+	return SpellShapes.contains_any(get_shape_list(), world_position - global_position, area_size)
+
 func _process(delta: float) -> void:
 	if spreading and area_size < max_size:
 		area_size = min(max_size, area_size + spread_rate * delta)
 		update_polygons()
-		
+
 	if slow > 0.0:
 		apply_slow()
-		
+
 	tick_timer -= delta
 	if tick_timer <= 0.0:
 		tick_timer = TICK_INTERVAL
 		damage_enemies()
-		
+
 	duration -= delta
 	if duration <= 0.0:
 		queue_free()
@@ -143,8 +158,10 @@ func damage_enemies() -> void:
 			continue
 		if not contains_point(enemy.global_position):
 			continue
+		if enemy.get_instance_id() == skip_enemy_id:
+			continue
 		enemy.receiveSpell(roundi(damage), spell_effects, damage_type, {"chain": chain, "source": self})
-		if pushback > 0.0 and not enemy.is_dead:
+		if pushback > 0.0 and is_instance_valid(enemy) and not enemy.is_dead:
 			var id = enemy.get_instance_id()
 			if not pushed.has(id):
 				pushed[id] = true
