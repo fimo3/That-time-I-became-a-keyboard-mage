@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ddrcitiox8it2"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ur7yj"]
+load_path = "res://.godot/imported/Lvl_up_menu.png-8aa15f8638444ea2cb2e9cd0c7b6e8cd.ctex"
+
+[node name="Panel" type="Control" unique_id=905883120]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1460920696]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.12200001
+anchor_bottom = 0.216
+offset_right = -0.54400635
+offset_bottom = 0.03199768
+texture = SubResource("CompressedTexture2D_ur7yj")
+region_rect = Rect2(0, 0, 128, 128)
+
+[node name="Label" type="Label" parent="NinePatchRect" unique_id=380075755]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 9.0
+offset_right = -14.0
+offset_bottom = -20.0

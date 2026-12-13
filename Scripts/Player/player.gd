@@ -20,7 +20,7 @@ const TELEPORT_AREA_SIZE = 96.0
 @export var area_spell_scene: PackedScene
 @export var upgrade_manager: Node
 
-@export var base_spell_damage = 10
+@export var base_spell_damage = 30
 @export var spell_damage_per_level = 2
 @export var base_spell_cooldown = 1.0
 @export var cooldown_reduction_per_level = 0.05

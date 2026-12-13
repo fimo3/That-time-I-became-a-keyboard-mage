@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://b83jihllivwlj" path="res://Scripts/Spell/Aoe/egg/BoomWizard.png" id="1_p174o"]
 [ext_resource type="Texture2D" uid="uid://bckulnb8wpumt" path="res://Scripts/Spell/Aoe/egg/wizarddown.png" id="2_5sbjj"]
 [ext_resource type="Texture2D" uid="uid://vxpj2aw53ij7" path="res://Scripts/Spell/Aoe/egg/wizardup.png" id="3_sdn7d"]
+[ext_resource type="AudioStream" uid="uid://0sh5r1e4mgwu" path="res://Scripts/Spell/Aoe/egg/aiiiii_more_reverb.mp3" id="5_sdn7d"]
+[ext_resource type="Texture2D" uid="uid://dwccaexehfmdr" path="res://Scripts/Spell/Aoe/egg/papirus.png" id="6_2tuha"]
 
 [sub_resource type="Animation" id="Animation_2tuha"]
 length = 0.001
@@ -67,6 +69,42 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector2(0.4016186, 0.40161842)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Wizardup:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-103, -38)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Papirus:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Papirus:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.95394737, 0.4660001)]
+}
 
 [sub_resource type="Animation" id="Animation_snwrq"]
 resource_name = "wizard wobble"
@@ -82,7 +120,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5, 1, 2),
 "transitions": PackedFloat32Array(1, 1, 2.0705302, 1),
 "update": 0,
-"values": [0.0, -0.3595378259108323, 0.8726646259971648, -12.566370614359172]
+"values": [0.0, -0.3595378259108323, -1.0821041362364843, -12.566370614359172]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -94,7 +132,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5, 1, 2),
 "transitions": PackedFloat32Array(1, 2.3784144, 1, 1),
 "update": 0,
-"values": [Vector2(-103, -38), Vector2(-300, 20), Vector2(-300, 20), Vector2(200, 20.094)]
+"values": [Vector2(-103, -38), Vector2(-300, 20), Vector2(-192.895, 20.2), Vector2(200, 20.094)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -118,7 +156,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.5, 1.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, -0.9197885158010115, 0.49218284906240073]
+"values": [0.0, -0.9197885158010116, 0.49218284906240073]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -144,6 +182,30 @@ tracks/5/keys = {
 "update": 0,
 "values": [Vector2(0.4016186, 0.40161842), Vector2(0.357, 0.592), Vector2(0.351, 0.382), Vector2(0.4, 0.421), Vector2(0.221, 0.696)]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Papirus:modulate")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.76183146, 0.00045916735, 0.76448894, 1), Color(1.732707e-06, 0.5815612, 0.83518994, 1), Color(0.8355787, 0.4001957, 0, 1), Color(0.46170074, 0.8645687, 0, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Papirus:scale")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 1.3, 1.9333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.95394737, 0.4660001), Vector2(0.259, 1.001), Vector2(1.064, 0.311), Vector2(0.259, 1.001)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_k48t2"]
 _data = {
@@ -165,7 +227,7 @@ scale = Vector2(0.4016186, 0.40161842)
 texture = ExtResource("2_5sbjj")
 
 [node name="Wizardup" type="Sprite2D" parent="." unique_id=1225057070]
-position = Vector2(79.29051, 31.279705)
+position = Vector2(-103, -38)
 scale = Vector2(0.6333332, 0.6458333)
 texture = ExtResource("3_sdn7d")
 
@@ -174,3 +236,12 @@ libraries/ = SubResource("AnimationLibrary_k48t2")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=72890482]
 zoom = Vector2(1.5, 1.5)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1334410736]
+stream = ExtResource("5_sdn7d")
+autoplay = true
+
+[node name="Papirus" type="Sprite2D" parent="." unique_id=1288196916]
+position = Vector2(-34, -171.125)
+scale = Vector2(0.95394737, 0.4660001)
+texture = ExtResource("6_2tuha")
