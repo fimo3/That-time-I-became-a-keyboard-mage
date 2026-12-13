@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dihfrncm3ouaq"]
 
-[ext_resource type="Script" uid="uid://crb7rp33s2ltd" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://bb5a8m3xjb4ix" path="res://Scenes/player.tscn" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://d3os35c5yg8r7" path="res://Scenes/spell.tscn" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://c7gdfwiqy0whr" path="res://Scenes/area_spell.tscn" id="4_kry3j"]
@@ -10,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://i7k4q07ne25o" path="res://Scenes/pause_menu.tscn" id="8_344ge"]
 
 [node name="Main" type="Node2D" unique_id=1814732167]
-script = ExtResource("1_8gbba")
 
 [node name="Player" parent="." unique_id=1796839944 instance=ExtResource("1_bo1nx")]
 position = Vector2(1137, 316)
