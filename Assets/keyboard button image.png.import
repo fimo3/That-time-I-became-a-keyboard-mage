@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbq0lyfv8ia2w"
-path="res://.godot/imported/windows XP background paint exe.png-6bde272081c48deaeb2b7d4c37e7d9ed.ctex"
+uid="uid://x3wxqpmo36ck"
+path="res://.godot/imported/keyboard button image.png-e543a63d61589f0d8219c051483a0a3e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ImagesForTitleScreen/windows XP background paint exe.png"
-dest_files=["res://.godot/imported/windows XP background paint exe.png-6bde272081c48deaeb2b7d4c37e7d9ed.ctex"]
+source_file="res://Assets/keyboard button image.png"
+dest_files=["res://.godot/imported/keyboard button image.png-e543a63d61589f0d8219c051483a0a3e.ctex"]
 
 [params]
 

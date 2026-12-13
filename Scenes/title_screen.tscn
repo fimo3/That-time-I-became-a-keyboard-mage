@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://bp8d4ot2h5vco"]
+
+[ext_resource type="Script" uid="uid://dlnoxcu1k622u" path="res://Scripts/Main Menu/title_screen.gd" id="1_55kwv"]
+[ext_resource type="Texture2D" uid="uid://lcmeq56xijre" path="res://Assets/bgbg.png" id="2_55kwv"]
+[ext_resource type="Texture2D" uid="uid://x3wxqpmo36ck" path="res://Assets/keyboard button image.png" id="3_12m1t"]
+[ext_resource type="Texture2D" uid="uid://5w0g60gvqyfn" path="res://Assets/title _ ig.png" id="4_6vd4x"]
+[ext_resource type="Texture2D" uid="uid://bhlfbkf33scbv" path="res://Assets/Wizard.png" id="5_12m1t"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hafda"]
+texture = ExtResource("3_12m1t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tpml5"]
+texture = ExtResource("3_12m1t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jqemp"]
+texture = ExtResource("3_12m1t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xfn3p"]
+texture = ExtResource("3_12m1t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8vmu4"]
+texture = ExtResource("3_12m1t")
+
+[sub_resource type="Animation" id="Animation_hafda"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TitleIg:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(738, 115)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WizardPivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_tpml5"]
+resource_name = "default"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TitleIg:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(738, 115), Vector2(738, 100), Vector2(738, 115), Vector2(738, 130)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WizardPivot:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.008726646259971648, 0.0, 0.008726646259971648]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jqemp"]
+_data = {
+&"RESET": SubResource("Animation_hafda"),
+&"default": SubResource("Animation_tpml5")
+}
+
+[node name="TitleScreen" type="Control" unique_id=873759649]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_55kwv")
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=806896955]
+layout_mode = 0
+offset_top = -66.0
+offset_right = 1149.8647
+offset_bottom = 652.0
+texture = ExtResource("2_55kwv")
+expand_mode = 1
+
+[node name="StartButton" type="Button" parent="." unique_id=1337266271]
+layout_mode = 0
+offset_left = 602.0
+offset_top = 286.0
+offset_right = 882.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0.90576917, 0.9057695, 0.90576935, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_hafda")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tpml5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jqemp")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xfn3p")
+theme_override_styles/focus = SubResource("StyleBoxTexture_8vmu4")
+text = "Start"
+
+[node name="BookletButton" type="Button" parent="." unique_id=664189646]
+layout_mode = 0
+offset_left = 602.0
+offset_top = 389.0
+offset_right = 882.0
+offset_bottom = 463.0
+theme_override_colors/font_color = Color(0.90576917, 0.9057695, 0.90576935, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_hafda")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tpml5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jqemp")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xfn3p")
+theme_override_styles/focus = SubResource("StyleBoxTexture_8vmu4")
+text = "Booklet"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1114483307]
+layout_mode = 0
+offset_left = 602.0
+offset_top = 493.0
+offset_right = 882.0
+offset_bottom = 567.0
+theme_override_colors/font_color = Color(0.90576917, 0.9057695, 0.90576935, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_hafda")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tpml5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jqemp")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xfn3p")
+theme_override_styles/focus = SubResource("StyleBoxTexture_8vmu4")
+text = "Quit
+"
+
+[node name="TitleIg" type="Sprite2D" parent="." unique_id=1194865588]
+position = Vector2(738, 115)
+scale = Vector2(0.36796534, 0.36796537)
+texture = ExtResource("4_6vd4x")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=717528552]
+libraries/ = SubResource("AnimationLibrary_jqemp")
+
+[node name="WizardPivot" type="Node2D" parent="." unique_id=2105179890]
+position = Vector2(257, 648)
+
+[node name="Wizard" type="Sprite2D" parent="WizardPivot" unique_id=1928711609]
+position = Vector2(156, -381)
+scale = Vector2(0.3217741, 0.3217742)
+texture = ExtResource("5_12m1t")
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="BookletButton" to="." method="_on_booklet_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
