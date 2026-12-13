@@ -29,7 +29,8 @@ project/assembly_name="gay niggers"
 folder_colors={
 "res://Assets/": "green",
 "res://Scenes/": "red",
-"res://Scripts/": "purple"
+"res://Scripts/": "purple",
+"res://Shaders/": "pink"
 }
 
 [input]
