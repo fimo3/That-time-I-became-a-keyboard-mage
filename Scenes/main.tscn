@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dihfrncm3ouaq"]
 
 [ext_resource type="PackedScene" uid="uid://bb5a8m3xjb4ix" path="res://Scenes/player.tscn" id="1_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://cqxq2yt4jtvx4" path="res://Assets/polqnka.png" id="1_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://d3os35c5yg8r7" path="res://Scenes/spell.tscn" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://c7gdfwiqy0whr" path="res://Scenes/area_spell.tscn" id="4_kry3j"]
 [ext_resource type="PackedScene" uid="uid://c5nj0spfamwgq" path="res://Scenes/boss.tscn" id="5_hptm8"]
@@ -18,6 +19,11 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2bgkh"]
 
 [node name="Main" type="Node2D" unique_id=1814732167]
+
+[node name="Polqnka" type="Sprite2D" parent="." unique_id=289680224]
+position = Vector2(575.02484, 326.5)
+scale = Vector2(0.9041996, 0.854712)
+texture = ExtResource("1_fdnlq")
 
 [node name="Player" parent="." unique_id=1796839944 instance=ExtResource("1_bo1nx")]
 position = Vector2(1137, 316)
@@ -46,8 +52,9 @@ xp_manager = NodePath("../XPManager")
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1560250963 instance=ExtResource("8_344ge")]
 
 [node name="WaveCounter" type="Label" parent="." unique_id=266910746]
+offset_top = 15.0
 offset_right = 1153.0
-offset_bottom = 54.0
+offset_bottom = 69.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 0.89411765)
 theme_override_colors/font_outline_color = Color(0.46618086, 0.4661808, 0.4661808, 1)

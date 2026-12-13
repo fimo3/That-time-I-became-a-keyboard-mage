@@ -13,7 +13,8 @@ config_version=5
 config/name="That time I got reincarnated into a keyboard mage"
 run/main_scene="uid://bp8d4ot2h5vco"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/image="uid://ysx7l51ssbib"
+config/icon="uid://vxpj2aw53ij7"
 
 [display]
 
