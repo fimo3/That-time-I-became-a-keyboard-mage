@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://cbwqr4k4eugas"]
+
+[ext_resource type="Script" uid="uid://bklnx73mtaunf" path="res://Scripts/Spell/Aoe/egg/egg.gd" id="1_5sbjj"]
+[ext_resource type="Texture2D" uid="uid://b83jihllivwlj" path="res://Scripts/Spell/Aoe/egg/BoomWizard.png" id="1_p174o"]
+[ext_resource type="Texture2D" uid="uid://bckulnb8wpumt" path="res://Scripts/Spell/Aoe/egg/wizarddown.png" id="2_5sbjj"]
+[ext_resource type="Texture2D" uid="uid://vxpj2aw53ij7" path="res://Scripts/Spell/Aoe/egg/wizardup.png" id="3_sdn7d"]
+
+[sub_resource type="Animation" id="Animation_2tuha"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wizardup:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wizardup:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.6333332, 0.6458333)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-113.00001, 130)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.4016186, 0.40161842)]
+}
+
+[sub_resource type="Animation" id="Animation_snwrq"]
+resource_name = "wizard wobble"
+length = 2.5000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wizardup:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 2.0705302, 1),
+"update": 0,
+"values": [0.0, -0.3595378259108323, 0.8726646259971648, -12.566370614359172]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wizardup:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 2),
+"transitions": PackedFloat32Array(1, 2.3784144, 1, 1),
+"update": 0,
+"values": [Vector2(-103, -38), Vector2(-300, 20), Vector2(-300, 20), Vector2(200, 20.094)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wizardup:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 2),
+"transitions": PackedFloat32Array(0.4829682, 1.0352633, 2.1435432, 1),
+"update": 0,
+"values": [Vector2(0.6333332, 0.6458333), Vector2(0.633, 0.381), Vector2(0.3, 0.6), Vector2(0.2, 0.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.9197885158010115, 0.49218284906240073]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-113.00001, 130), Vector2(-144.67, 149.19), Vector2(-66.158, 139.739), Vector2(80, 197.012)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D:scale")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.4016186, 0.40161842), Vector2(0.357, 0.592), Vector2(0.351, 0.382), Vector2(0.4, 0.421), Vector2(0.221, 0.696)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k48t2"]
+_data = {
+&"RESET": SubResource("Animation_2tuha"),
+&"wizard wobble": SubResource("Animation_snwrq")
+}
+
+[node name="easter_egg" type="Node2D" unique_id=1815172418]
+script = ExtResource("1_5sbjj")
+
+[node name="BoomWizard" type="Sprite2D" parent="." unique_id=1220528847]
+position = Vector2(-36.000004, 5)
+scale = Vector2(0.20373389, 0.20373377)
+texture = ExtResource("1_p174o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=290052909]
+position = Vector2(-113.00001, 130)
+scale = Vector2(0.4016186, 0.40161842)
+texture = ExtResource("2_5sbjj")
+
+[node name="Wizardup" type="Sprite2D" parent="." unique_id=1225057070]
+position = Vector2(79.29051, 31.279705)
+scale = Vector2(0.6333332, 0.6458333)
+texture = ExtResource("3_sdn7d")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=827064598]
+libraries/ = SubResource("AnimationLibrary_k48t2")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=72890482]
+zoom = Vector2(1.5, 1.5)

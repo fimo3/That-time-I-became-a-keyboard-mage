@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c5nj0spfamwgq"]
+
+[ext_resource type="Script" uid="uid://cvuvgc58mgd86" path="res://Scripts/EnemyEntities/enemy.gd" id="1_wwfse"]
+[ext_resource type="SpriteFrames" uid="uid://bmp73qrrpmvn6" path="res://Assets/enemy_sprite_sheet.tres" id="2_cxrok"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4pm53"]
+size = Vector2(62, 120)
+
+[node name="Boss" type="CharacterBody2D" unique_id=1809573217]
+script = ExtResource("1_wwfse")
+hp = 400
+max_hp = 400
+damage = 40
+speed = 10.0
+speed_bonus_scale = 8.0
+xp = 50
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=2092596831]
+shape = SubResource("RectangleShape2D_4pm53")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1659741620]
+scale = Vector2(0.15, 0.15)
+sprite_frames = ExtResource("2_cxrok")
+animation = &"Goblin_Attack"

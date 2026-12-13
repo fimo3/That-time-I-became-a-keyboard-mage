@@ -3,12 +3,12 @@ signal enemy_escaped
 
 @export_group("Enemy Scenes")
 @export var enemy_scene: PackedScene = preload("res://Scenes/enemy.tscn")
-@export var miniboss_scene: PackedScene = preload("res://Scenes/enemy.tscn")
+@export var miniboss_scene: PackedScene = preload("res://Scenes/mini_boss.tscn")
 @export var boss_scene: PackedScene = preload("res://Scenes/enemy.tscn")
 
 @export_group("Enemy Sizes")
 @export var enemy_scale: Vector2 = Vector2(1.0, 1.0)
-@export var miniboss_scale: Vector2 = Vector2(2.0, 2.0)
+@export var miniboss_scale: Vector2 = Vector2(1.0, 1.0)
 @export var boss_scale: Vector2 = Vector2(4.0, 4.0)
 @export var spawn_width: float = -50.0
 @onready var wave_manager = get_parent().get_node("WaveManager")
