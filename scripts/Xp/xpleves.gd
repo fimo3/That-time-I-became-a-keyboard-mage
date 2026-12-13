@@ -2,7 +2,9 @@ extends Node
 
 signal leveled_up(new_level: int)
 
-@export var xp_per_level_growth: float = 1.4
+const MAX_LEVEL = 40
+
+@export var xp_per_level_growth: float = 1.15
 @export var starting_needed_xp: int = 100
 
 var xp_gain_multiplier: float = 1.0
@@ -13,7 +15,6 @@ var needed_xp: int = 100
 
 func _ready() -> void:
 	needed_xp = starting_needed_xp
-	# wait a frame so the player has joined the "player" group
 	await get_tree().process_frame
 	var player = get_tree().get_first_node_in_group("player")
 	if player != null and player.has_signal("xp_gained"):
@@ -23,8 +24,10 @@ func _ready() -> void:
 
 
 func add_xp(amount: int) -> void:
+	if current_level >= MAX_LEVEL:
+		return
 	current_xp += roundi(amount * xp_gain_multiplier)
-	while current_xp >= needed_xp:
+	while current_xp >= needed_xp and current_level < MAX_LEVEL:
 		_level_up()
 
 

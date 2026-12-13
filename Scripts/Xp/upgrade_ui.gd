@@ -4,7 +4,6 @@ extends CanvasLayer
 
 var label: Label
 
-
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	label = Label.new()
@@ -14,7 +13,6 @@ func _ready() -> void:
 	visible = false
 	upgrade_manager.upgrades_offered.connect(_on_offered)
 	upgrade_manager.upgrade_chosen.connect(_on_chosen)
-
 
 func _on_offered(choices: Array) -> void:
 	var text = "LEVEL UP!\n\n"
@@ -26,7 +24,6 @@ func _on_offered(choices: Array) -> void:
 
 
 func _on_chosen() -> void:
-	# a queued level-up immediately offers the next choices, so stay paused if so
 	if not upgrade_manager.is_choosing():
 		visible = false
 		get_tree().paused = false

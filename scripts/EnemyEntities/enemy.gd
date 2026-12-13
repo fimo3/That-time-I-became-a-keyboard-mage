@@ -28,6 +28,20 @@ enum DamageTypes {
 	ELECTRIC
 }
 
+const STATUS_TINTS = {
+	Effects.AFLAME: Color(1.0, 0.45, 0.25),
+	Effects.POISON: Color(0.55, 1.0, 0.45),
+	Effects.CONFUSION: Color(1.0, 0.6, 1.0),
+	Effects.STUNNED: Color(0.65, 0.65, 0.65),
+	Effects.BLEED: Color(0.9, 0.2, 0.2),
+	Effects.FROST: Color(0.55, 0.8, 1.0),
+	Effects.PLAGUE: Color(0.6, 0.7, 0.3),
+	Effects.DEATH: Color(0.35, 0.2, 0.45),
+	Effects.ELECTRIFIED: Color(1.0, 1.0, 0.35),
+	Effects.WET: Color(0.45, 0.55, 1.0),
+	Effects.THORNS: Color(0.45, 0.75, 0.3)
+}
+
 var effect = {
 	"9": Effects.AFLAME,
 	"0": Effects.POISON,
@@ -86,19 +100,63 @@ var attack_timer = 0.0
 var in_attack_range = false
 var position_history = []
 var history_timer = 0.0
+var current_tint = Color.WHITE
 
 func add_speed_bonus(amount) -> void:
 	speed += float(amount) * speed_bonus_scale
 	current_speed = speed
 
+func find_sprite() -> AnimatedSprite2D:
+	for child in get_children():
+		if child is AnimatedSprite2D:
+			return child
+	return null
+
 func play_anim(suffix: String) -> void:
 	if animated_sprite == null || animated_sprite.sprite_frames == null:
 		return
-	var anim_name = type + "_" + suffix
-	if !animated_sprite.sprite_frames.has_animation(anim_name):
+
+	var wanted = (type + "_" + suffix).to_lower()
+	var anim_name = ""
+	for candidate in animated_sprite.sprite_frames.get_animation_names():
+		if String(candidate).to_lower() == wanted:
+			anim_name = candidate
+			break
+
+	if anim_name == "":
 		return
+
 	if animated_sprite.animation != anim_name || !animated_sprite.is_playing():
 		animated_sprite.play(anim_name)
+
+func update_status_tint() -> void:
+	if animated_sprite == null:
+		return
+
+	var total = Vector3.ZERO
+	var count = 0
+	for curr_effect in effects:
+		if STATUS_TINTS.has(curr_effect):
+			var c: Color = STATUS_TINTS[curr_effect]
+			total += Vector3(c.r, c.g, c.b)
+			count += 1
+
+	var tint = Color.WHITE
+	if count > 0:
+		total /= count
+		tint = Color(total.x, total.y, total.z)
+
+	if tint != current_tint:
+		current_tint = tint
+		animated_sprite.modulate = tint
+
+func effect_duration(curr_effect: int) -> float:
+	var base = effect_data[curr_effect]["duration"]
+	var manager = get_tree().get_first_node_in_group("upgrade_manager")
+	if manager == null:
+		return base
+	var bonus = manager.effect_duration_bonus.get(getEffectName(curr_effect).to_lower(), 0.0)
+	return base * (1.0 + bonus)
 
 func hurt(dmg: int, damage_type: int = DamageTypes.NORMAL) -> void:
 	if is_dead:
@@ -237,7 +295,7 @@ func applyEffect(curr_effect: int, can_spread: bool = true) -> void:
 	if curr_effect == Effects.ELECTRIFIED && Effects.STUNNED in effects:
 		removeEffect(Effects.STUNNED)
 	if curr_effect in effects && active_effects.has(curr_effect):
-		active_effects[curr_effect]["time_left"] = effect_data[curr_effect]["duration"]
+		active_effects[curr_effect]["time_left"] = effect_duration(curr_effect)
 		if curr_effect == Effects.BLEED || curr_effect == Effects.FROST:
 			var max_stacks = effect_data[curr_effect]["max_stacks"]
 			if effectStack.get(curr_effect, 1) < max_stacks:
@@ -250,7 +308,7 @@ func applyEffect(curr_effect: int, can_spread: bool = true) -> void:
 		printStatus()
 		return
 	var data = effect_data[curr_effect].duplicate(true)
-	data["time_left"] = data["duration"]
+	data["time_left"] = effect_duration(curr_effect)
 	data["tick_timer"] = data.get("interval", 0.0)
 	data["stacks"] = 1
 	data["can_spread"] = can_spread
@@ -286,6 +344,7 @@ func removeEffect(curr_effect: int) -> void:
 		confused_target = null
 		confusion_radius = 0.0
 	printStatus()
+
 func checkDeath() -> void:
 	if Effects.DEATH in effects || !is_basic:
 		return
@@ -398,10 +457,11 @@ func chainDamage() -> void:
 			continue
 		if global_position.distance_to(enemy.global_position) <= CHAIN_RADIUS:
 			enemy.receiveSpell(amount, [], "normal", {"chain": true})
+
 func applySlow(amount: float, duration: float) -> void:
 	slow_multiplier = min(slow_multiplier, 1.0 - amount)
 	slow_time = max(slow_time, duration)
-	
+
 func pushBack(seconds: float = 3.0) -> void:
 	if is_dead || position_history.is_empty():
 		return
@@ -456,7 +516,10 @@ func getPlayer() -> Node:
 
 func _ready() -> void:
 	add_to_group("enemies")
-	animated_sprite = get_node_or_null("AnimatedSprite") as AnimatedSprite2D
+	animated_sprite = find_sprite()
+	var manager = get_tree().get_first_node_in_group("upgrade_manager")
+	if manager != null:
+		max_hp = max(1, roundi(max_hp * manager.enemy_hp_multiplier))
 	current_speed = speed
 	hp = min(hp, max_hp)
 	play_anim("Walk")
@@ -471,6 +534,7 @@ func _process(delta: float) -> void:
 	updateEffects(delta)
 	if is_dead:
 		return
+	update_status_tint()
 	can_act = Effects.STUNNED not in effects
 	can_move = can_act
 	current_speed = speed
@@ -493,7 +557,7 @@ func _process(delta: float) -> void:
 		position_history.append(global_position)
 		if position_history.size() > HISTORY_MAX:
 			position_history.pop_front()
-	
+
 	var reach = attack_range * absf(global_scale.x)
 	var player = getPlayer()
 	in_attack_range = player != null && absf(global_position.x - player.global_position.x) <= reach

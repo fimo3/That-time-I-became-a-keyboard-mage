@@ -8,13 +8,13 @@
 [ext_resource type="Script" uid="uid://dycbcsvbhhjt5" path="res://Scripts/Xp/xpleves.gd" id="7_6bp64"]
 [ext_resource type="Script" uid="uid://it6o7yqwkv0f" path="res://Scripts/Waves/wave_manager.gd" id="7_344ge"]
 [ext_resource type="PackedScene" uid="uid://i7k4q07ne25o" path="res://Scenes/pause_menu.tscn" id="8_344ge"]
-[ext_resource type="FontFile" uid="uid://bn4lh1sgcwmqa" path="res://NewRocker-Regular.ttf" id="8_ynf5e"]
+[ext_resource type="FontFile" uid="uid://bn4lh1sgcwmqa" path="res://Assets/NewRocker-Regular.ttf" id="8_ynf5e"]
+[ext_resource type="Script" uid="uid://rmjqrrfoexl3" path="res://Scripts/Xp/upgrade_ui.gd" id="9_ynf5e2"]
+[ext_resource type="Script" uid="uid://dto3xifiy4hb2" path="res://Scripts/Xp/randomiser.gd" id="10_rand1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4pm53"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2bgkh"]
-[ext_resource type="Script" uid="uid://dto3xifiy4hb2" path="res://Scripts/Xp/randomiser.gd" id="8_ynf5e"]
-[ext_resource type="Script" uid="uid://rmjqrrfoexl3" path="res://Scripts/Xp/upgrade_ui.gd" id="9_ynf5e"]
 
 [node name="Main" type="Node2D" unique_id=1814732167]
 
@@ -37,7 +37,7 @@ script = ExtResource("7_344ge")
 script = ExtResource("7_6bp64")
 
 [node name="UpgradeManager" type="Node2D" parent="." unique_id=480453713 node_paths=PackedStringArray("xp_manager")]
-script = ExtResource("8_ynf5e")
+script = ExtResource("10_rand1")
 xp_manager = NodePath("../XPManager")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1355595274]
@@ -56,6 +56,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_4pm53")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2bgkh")
 text = "WAVE 1"
 horizontal_alignment = 1
+
 [node name="UpgradeUI" type="CanvasLayer" parent="." unique_id=608872758 node_paths=PackedStringArray("upgrade_manager")]
-script = ExtResource("9_ynf5e")
+script = ExtResource("9_ynf5e2")
 upgrade_manager = NodePath("../UpgradeManager")
