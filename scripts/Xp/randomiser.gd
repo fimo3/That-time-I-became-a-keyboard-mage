@@ -1,5 +1,8 @@
 extends Node
+
 signal upgrades_offered(choices: Array[Dictionary])
+signal upgrade_chosen
+
 @export var xp_manager: Node
 
 var hp_regen_per_second: float = 0.0
@@ -30,43 +33,60 @@ var _available_upgrades: Array[Dictionary] = [
 
 var _current_choices: Array[Dictionary] = []
 var _is_choosing_upgrade: bool = false
+var _pending_rolls: int = 0
+
 
 func _ready() -> void:
+	# must keep running while the game is paused, or F1-F3 never arrive
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	if xp_manager != null and xp_manager.has_signal("leveled_up"):
 		xp_manager.leveled_up.connect(_on_leveled_up)
 
+
+func is_choosing() -> bool:
+	return _is_choosing_upgrade
+
+
 func _on_leveled_up(_new_level: int) -> void:
-	_roll_upgrades()
+	if _is_choosing_upgrade:
+		_pending_rolls += 1 # level-ups during a choice are queued
+	else:
+		_roll_upgrades()
+
 
 func _roll_upgrades() -> void:
-	if _available_upgrades.is_empty():
+	var pool: Array[Dictionary] = []
+	for upgrade in _available_upgrades:
+		if upgrade["type"] == "unlock_spell" and _locked_spells.is_empty():
+			continue
+		pool.append(upgrade.duplicate(true))
+	if pool.is_empty():
 		return
 
-	var pool_copy: Array[Dictionary] = _available_upgrades.duplicate(true)
-	pool_copy.shuffle()
-
-	var count: int = min(3, pool_copy.size())
+	pool.shuffle()
 	_current_choices.clear()
 
-	for i: int in range(count):
-		var upgrade: Dictionary = pool_copy[i]
+	for i: int in range(min(3, pool.size())):
+		var upgrade: Dictionary = pool[i]
 		var type: String = upgrade["type"]
-		
-		if type == "unlock_spell" and not _locked_spells.is_empty():
+
+		if type == "unlock_spell":
 			var new_spell: String = _locked_spells.pick_random()
 			upgrade["target_spell"] = new_spell
 			upgrade["display_text"] = upgrade["label"].replace("[SPELL]", new_spell.capitalize())
 		elif type in ["spell_damage", "spell_cd", "spell_duration"]:
-			var random_spell: String = ALL_SPELLS.pick_random()
-			upgrade["target_spell"] = random_spell
-			upgrade["display_text"] = upgrade["label"].replace("[SPELL]", random_spell.capitalize())
+			# only upgrade spells the player actually has
+			var spell: String = unlocked_spells.pick_random()
+			upgrade["target_spell"] = spell
+			upgrade["display_text"] = upgrade["label"].replace("[SPELL]", spell.capitalize())
 		else:
 			upgrade["display_text"] = upgrade["label"]
-			
+
 		_current_choices.append(upgrade)
 
 	_is_choosing_upgrade = true
 	upgrades_offered.emit(_current_choices)
+
 
 func select_upgrade(choice_index: int) -> void:
 	if not _is_choosing_upgrade:
@@ -85,47 +105,42 @@ func select_upgrade(choice_index: int) -> void:
 	_apply_upgrade_effect(chosen)
 	_current_choices.clear()
 	_is_choosing_upgrade = false
+	upgrade_chosen.emit()
+
+	if _pending_rolls > 0:
+		_pending_rolls -= 1
+		_roll_upgrades()
+
 
 func _apply_upgrade_effect(upgrade: Dictionary) -> void:
-	var type: String = upgrade["type"]
-
-	match type:
+	match upgrade["type"]:
 		"unlock_spell":
 			var spell: String = upgrade["target_spell"]
 			_locked_spells.erase(spell)
-			unlocked_spells.append(spell)
-
+			if spell not in unlocked_spells:
+				unlocked_spells.append(spell)
 		"spell_damage":
 			var spell: String = upgrade["target_spell"]
-			var amount: float = upgrade["amount"]
-			spell_damage_bonus[spell] = spell_damage_bonus.get(spell, 0.0) + amount
-
+			spell_damage_bonus[spell] = spell_damage_bonus.get(spell, 0.0) + float(upgrade["amount"])
 		"spell_cd":
 			var spell: String = upgrade["target_spell"]
-			var amount: float = upgrade["amount"]
-			spell_cd_reduction[spell] = spell_cd_reduction.get(spell, 0.0) + amount
-
+			spell_cd_reduction[spell] = spell_cd_reduction.get(spell, 0.0) + float(upgrade["amount"])
 		"spell_duration":
 			var spell: String = upgrade["target_spell"]
-			var amount: float = upgrade["amount"]
-			spell_duration_bonus[spell] = spell_duration_bonus.get(spell, 0.0) + amount
-
+			spell_duration_bonus[spell] = spell_duration_bonus.get(spell, 0.0) + float(upgrade["amount"])
 		"hp_regen":
-			var amount: float = upgrade["amount"]
-			hp_regen_per_second += amount
-
+			hp_regen_per_second += float(upgrade["amount"])
 		"xp_gain":
-			var amount: float = upgrade["amount"]
 			if xp_manager != null:
-				xp_manager.xp_gain_multiplier += amount
+				xp_manager.xp_gain_multiplier += float(upgrade["amount"])
+	print("Upgrade chosen: ", upgrade["display_text"])
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _is_choosing_upgrade:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_F1:
-			select_upgrade(0)
-		elif event.keycode == KEY_F2:
-			select_upgrade(1)
-		elif event.keycode == KEY_F3:
-			select_upgrade(2)
+		match event.keycode:
+			KEY_F1: select_upgrade(0)
+			KEY_F2: select_upgrade(1)
+			KEY_F3: select_upgrade(2)
