@@ -2,25 +2,16 @@ extends Node
 
 signal wave_started(wave_number: int)
 signal enemy_spawn_requested(wave_number: int, speed_bonus: float, is_boss_wave: bool, is_miniboss_wave: bool)
-
 signal wave_finished_spawning(wave_number: int)
-
-@export_group("Enemy Count")
 
 @export var starting_enemy_count: int = 5
 @export var enemies_per_wave: int = 3
-
-@export_group("Spawn Settings")
-
 @export var spawn_interval: float = 0.1
 @export var next_wave_delay: float = 5
-
-@export_group("Speed Settings")
-
 @export var miniboss_speed_increase: int = 4
 @export var boss_speed_increase: int = 9
 
-
+@onready var waveTextCounter=$"../WaveCounter"
 var current_wave: int = 0
 var speed_bonus: int = 0
 var wave_system_running: bool = false
@@ -49,6 +40,7 @@ func start_wave_system() -> void:
 
 func start_next_wave() -> void:
 	current_wave += 1
+	waveTextCounter.text = "Wave " + str(current_wave)
 	_run_wave(current_wave)
 
 

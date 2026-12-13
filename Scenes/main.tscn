@@ -7,6 +7,11 @@
 [ext_resource type="Script" uid="uid://qfso4mfj8ybd" path="res://Scripts/Waves/enemy_spawner.gd" id="6_6bp64"]
 [ext_resource type="Script" uid="uid://it6o7yqwkv0f" path="res://Scripts/Waves/wave_manager.gd" id="7_344ge"]
 [ext_resource type="PackedScene" uid="uid://i7k4q07ne25o" path="res://Scenes/pause_menu.tscn" id="8_344ge"]
+[ext_resource type="FontFile" uid="uid://bn4lh1sgcwmqa" path="res://NewRocker-Regular.ttf" id="8_ynf5e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4pm53"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2bgkh"]
 
 [node name="Main" type="Node2D" unique_id=1814732167]
 
@@ -29,3 +34,16 @@ script = ExtResource("7_344ge")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1355595274]
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1560250963 instance=ExtResource("8_344ge")]
+
+[node name="WaveCounter" type="Label" parent="." unique_id=266910746]
+offset_right = 1153.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0.89411765)
+theme_override_colors/font_outline_color = Color(0.46618086, 0.4661808, 0.4661808, 1)
+theme_override_fonts/font = ExtResource("8_ynf5e")
+theme_override_font_sizes/font_size = 39
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4pm53")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2bgkh")
+text = "WAVE 1"
+horizontal_alignment = 1
