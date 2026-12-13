@@ -6,8 +6,9 @@ static var enabled: bool = false;
 @onready var anim = $AnimationPlayer
 #WARRNING - mn slojen code ahead!
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	anim.play("default")
+	
 #I was gonna add a comment here, but screw it, that's self-explanatory enough.
 func _on_start_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/comics.tscn")
