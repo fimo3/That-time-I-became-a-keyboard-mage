@@ -8,6 +8,7 @@ extends CanvasLayer
 
 var page := 0
 var shown := 0.0
+var continue_label := Label.new()
 
 var imageOptions := ["1", "1", "1", "1", "2", "2", "3", "3", "3", "4", "4", "5", "5", "5", "5", "5", "5", "5", "5", "5"]
 var textOptions := ["I was a keyboard. Clickity clanked for 11 years until...", "Until one day a League of Legends player broke me!", "He broke me in half with his head\nafter going 0/10/0 against Vayne on top lane.", "Such a shame it was, for my life to end that way...",
@@ -22,7 +23,23 @@ var textOptions := ["I was a keyboard. Clickity clanked for 11 years until...", 
 func _ready() -> void:
 	label.bbcode_enabled = true
 	show_page(0)
+	create_continue_label()
 
+func create_continue_label() -> void:
+	add_child(continue_label)
+	continue_label.text = "Press # / ~ to continue"
+	continue_label.add_theme_font_size_override("font_size", 16)
+	continue_label.add_theme_color_override("font_color", Color.WHITE)
+	continue_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	continue_label.add_theme_constant_override("outline_size", 4)
+	continue_label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	continue_label.offset_left = -600
+	continue_label.offset_right = -20
+	continue_label.offset_top = -60
+	continue_label.offset_bottom = -20
+	continue_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	continue_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
 func show_page(index: int) -> void:
 	page = index
 	shown = 0.0
