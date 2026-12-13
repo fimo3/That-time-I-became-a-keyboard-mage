@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://0sh5r1e4mgwu"
-path="res://.godot/imported/aiiiii_more_reverb.mp3-6d747be8211375625b97adf095ab472f.mp3str"
+path="res://.godot/imported/aiiiii_more_reverb.mp3-22fdf9aebaad73027334c22e66da306a.mp3str"
 
 [deps]
 
-source_file="res://Scripts/Spell/Aoe/egg/aiiiii_more_reverb.mp3"
-dest_files=["res://.godot/imported/aiiiii_more_reverb.mp3-6d747be8211375625b97adf095ab472f.mp3str"]
+source_file="res://scripts/Spell/Aoe/egg/aiiiii_more_reverb.mp3"
+dest_files=["res://.godot/imported/aiiiii_more_reverb.mp3-22fdf9aebaad73027334c22e66da306a.mp3str"]
 
 [params]
 

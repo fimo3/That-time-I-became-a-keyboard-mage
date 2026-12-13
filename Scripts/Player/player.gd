@@ -15,12 +15,12 @@ const TELEPORT_AREA_SIZE = 96.0
 @export var hp = 200
 @export var xp = 0
 @export var level = 1
-@export var upgrade_damage = 10
+@export var upgrade_damage = 5
 @export var spell_scene: PackedScene
 @export var area_spell_scene: PackedScene
 @export var upgrade_manager: Node
 
-@export var base_spell_damage = 30
+@export var base_spell_damage = 20
 @export var spell_damage_per_level = 5
 @export var base_spell_cooldown = 1
 @export var cooldown_reduction_per_level = 0.02
@@ -298,7 +298,7 @@ func cast_spell() -> void:
 		print("Spell on cooldown: ", cooldowns[spell_name])
 		return
 
-	var damage = (base_spell_damage + spell_damage_per_level * (level - 1) + upgrade_damage) * data.get("damage", 1.0) * (1.0 + spell_bonus("spell_damage_bonus"))
+	var damage = (data.get("damage", base_spell_damage) + spell_damage_per_level * (level - 1) + upgrade_damage) * (1.0 + spell_bonus("spell_damage_bonus"))
 	var spell_effects = data.get("effects", []).duplicate()
 
 	for fx in selected_fxs:
