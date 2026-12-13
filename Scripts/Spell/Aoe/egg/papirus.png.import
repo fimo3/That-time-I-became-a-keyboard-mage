@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwccaexehfmdr"
-path="res://.godot/imported/papirus.png-232ae48ed698edac2aa73bb556feeddf.ctex"
+path="res://.godot/imported/papirus.png-f8138b5847906aa51e0d31fe60571488.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scripts/Spell/Aoe/egg/papirus.png"
-dest_files=["res://.godot/imported/papirus.png-232ae48ed698edac2aa73bb556feeddf.ctex"]
+source_file="res://Scripts/Spell/Aoe/egg/papirus.png"
+dest_files=["res://.godot/imported/papirus.png-f8138b5847906aa51e0d31fe60571488.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://db4rrwmv18jq8"
-path="res://.godot/imported/Lvl_up_menu.png-88c24cfb0c8cf3424eede4330721cf1d.ctex"
+path="res://.godot/imported/Lvl_up_menu.png-8aa15f8638444ea2cb2e9cd0c7b6e8cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Lvl_up_menu.png"
-dest_files=["res://.godot/imported/Lvl_up_menu.png-88c24cfb0c8cf3424eede4330721cf1d.ctex"]
+source_file="res://Assets/Lvl_up_menu.png"
+dest_files=["res://.godot/imported/Lvl_up_menu.png-8aa15f8638444ea2cb2e9cd0c7b6e8cd.ctex"]
 
 [params]
 
