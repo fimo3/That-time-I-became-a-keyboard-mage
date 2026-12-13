@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dnwa57e4yyov"]
 
-[ext_resource type="Script" uid="uid://cvuvgc58mgd86" path="res://Scripts/EnemyEntities/enemy.gd" id="1_haro7"]
-[ext_resource type="SpriteFrames" uid="uid://bmp73qrrpmvn6" path="res://Assets/enemy_sprite_sheet.tres" id="2_1f0kj"]
+[ext_resource type="Script" uid="uid://cvuvgc58mgd86" path="res://scripts/EnemyEntities/enemy.gd" id="1_haro7"]
+[ext_resource type="SpriteFrames" uid="uid://bmp73qrrpmvn6" path="res://assets/enemy_sprite_sheet.tres" id="2_1f0kj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rewm"]
 size = Vector2(27.75, 40)

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://r0pqajqmpr8c"
-path="res://.godot/imported/Earth.png-884e0c8c31d76fcdc7afbf6b9b46a333.ctex"
+path="res://.godot/imported/Earth.png-2b5da6237118ec4ccc71443a54ca3f64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Earth.png"
-dest_files=["res://.godot/imported/Earth.png-884e0c8c31d76fcdc7afbf6b9b46a333.ctex"]
+source_file="res://assets/Earth.png"
+dest_files=["res://.godot/imported/Earth.png-2b5da6237118ec4ccc71443a54ca3f64.ctex"]
 
 [params]
 

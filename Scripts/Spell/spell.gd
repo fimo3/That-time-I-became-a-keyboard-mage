@@ -1,7 +1,7 @@
 extends Area2D
 
-@export var speed = 500.0
-@export var lifetime = 5.0
+@export var speed = 800.0
+@export var lifetime = 7.0
 @export var default_impact_size = 64.0
 @export var hit_radius = 24.0
 
