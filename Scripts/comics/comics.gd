@@ -1,10 +1,13 @@
 extends CanvasLayer
+
+@export var next_scene := "res://Scenes/main.tscn"
+@export var chars_per_second := 45.0
+
 @onready var label: RichTextLabel = $MarginContainer/HBoxContainer/Label
 @onready var picture: AnimatedSprite2D = $picture
 
-@export var num:=1
-@export var max:=6
-var cur:=0
+var page := 0
+var shown := 0.0
 
 var imageOptions := ["1", "1", "1", "1", "2", "2", "3", "3", "3", "4", "4", "5", "5", "5", "5", "5", "5", "5", "5", "5"]
 var textOptions := ["I was a keyboard. Clickity clanked for 11 years until...", "Until one day a League of Legends player broke me!", "He broke me in half with his head\nafter going 0/10/0 against Vayne on top lane.", "Such a shame it was, for my life to end that way...",
@@ -16,26 +19,46 @@ var textOptions := ["I was a keyboard. Clickity clanked for 11 years until...", 
 "The tide now pushes these walls day and night.\nI have no idea how much longer we will be able to withstand them.\nDay by day, it seems like they are growing stronger and stronger...", "and I just get more and more tired...",
 "No matter. The odds may be grim but we will win."]
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	picture.play(str(5 if num>5 else num))
+	label.bbcode_enabled = true
+	show_page(0)
 
-func write() -> String:
-	if cur>=textOptions[num].length():
-		return textOptions[num]
-	cur+=1
-	return textOptions[num].left(cur) + "_"
+func show_page(index: int) -> void:
+	page = index
+	shown = 0.0
+	label.text = textOptions[page]
+	label.visible_characters = 0
+	var anim = imageOptions[page]
+	if picture.sprite_frames != null and picture.sprite_frames.has_animation(anim):
+		picture.play(anim)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+func is_typing() -> bool:
+	return label.visible_characters < label.get_total_character_count()
+
+func pressed(action: String, fallback_key: Key) -> bool:
+	if InputMap.has_action(action):
+		return Input.is_action_just_pressed(action)
+	return Input.is_key_pressed(fallback_key) and not _held.get(fallback_key, false)
+
+var _held := {}
+
 func _process(delta: float) -> void:
-	label.text=write()
-	if Input.is_action_just_pressed("left_page_comic") && num != 1:
-		cur = 0
-		num -= 1
-		picture.play(imageOptions[num])
-	if Input.is_action_just_pressed("right_page_comic") && num + 1 < textOptions.size() && imageOptions[num + 1] != str(max):
-		print(textOptions.size())
-		print(imageOptions.size())
-		cur = 0
-		num += 1
-		picture.play(imageOptions[num])
+	if is_typing():
+		shown += chars_per_second * delta
+		label.visible_characters = int(shown)
+
+	var left := pressed("left_page_comic", KEY_QUOTELEFT)
+	var right := pressed("right_page_comic", KEY_BACKSLASH)
+	_held[KEY_QUOTELEFT] = Input.is_key_pressed(KEY_QUOTELEFT)
+	_held[KEY_BACKSLASH] = Input.is_key_pressed(KEY_BACKSLASH)
+
+	if left and page > 0:
+		show_page(page - 1)
+	elif right:
+		if is_typing():
+			label.visible_characters = -1
+			shown = label.get_total_character_count()
+		elif page + 1 < textOptions.size():
+			show_page(page + 1)
+		else:
+			get_tree().change_scene_to_file(next_scene)

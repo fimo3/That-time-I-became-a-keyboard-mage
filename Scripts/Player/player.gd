@@ -62,14 +62,14 @@ var spell_data = {
 	"ice":{"damage":1.0, "effects":["frost"], "delivery":"projectile"},
 	"boulder":{"damage":1.0, "effects":[], "delivery":"projectile"},
 	"water":{"damage":1.0, "effects":["wet"], "delivery":"projectile", "damage_type":"water"},
-	"dark":{"damage":1.0, "effects":[], "delivery":"projectile"},
+	"dark":{"damage":1.0, "effects":["darkness"], "delivery":"projectile"},
 	"wind":{"damage":1.0, "effects":[], "delivery":"area", "radius":96.0, "duration":0.3, "pushback":3.0},
 	"nature":{"damage":1.0, "effects":["thorns"], "delivery":"area", "echo_hits":1, "echo_multiplier":0.25},
 	"crystal":{"damage":1.0, "effects":[], "delivery":"projectile"}
 }
 
 var combination_data = {
-	"ice|magic missile":{"name":"icicles", "damage":0.7, "effects":["frost"], "delivery":"projectile", "multishot":3},
+	"ice|magic missile":{"name":"icicles", "damage":0.7, "effects":["frost"], "delivery":"projectile", "multishot":3, "spread_angle":8.0},
 	"boulder|magic missile":{"name":"normal missile", "damage":1.5, "effects":[], "delivery":"projectile", "explosion_radius":48.0},
 	"earth|water":{"name":"mud", "damage":0.5, "effects":["wet"], "delivery":"area", "damage_type":"water", "slow":0.8, "duration":5.0, "radius":64.0},
 	"fire|gas":{"name":"explosion", "damage":2.0, "effects":["aflame"], "delivery":"area", "radius":128.0, "duration":0.2},

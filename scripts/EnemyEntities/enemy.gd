@@ -6,6 +6,7 @@ const CHAIN_RATIO = 0.6
 const CHAIN_RADIUS = 100.0
 const HISTORY_INTERVAL = 0.1
 const HISTORY_MAX = 40
+const DARKNESS_DAMAGE_MULTIPLIER = 0.5
 
 enum Effects {
 	AFLAME,
@@ -19,7 +20,8 @@ enum Effects {
 	DEATH,
 	ELECTRIFIED,
 	WET,
-	THORNS
+	THORNS,
+	DARKNESS
 }
 
 enum DamageTypes {
@@ -39,7 +41,8 @@ const STATUS_TINTS = {
 	Effects.DEATH: Color(0.35, 0.2, 0.45),
 	Effects.ELECTRIFIED: Color(1.0, 1.0, 0.35),
 	Effects.WET: Color(0.45, 0.55, 1.0),
-	Effects.THORNS: Color(0.45, 0.75, 0.3)
+	Effects.THORNS: Color(0.45, 0.75, 0.3),
+	Effects.DARKNESS: Color(0.3, 0.3, 0.4)
 }
 
 var effect = {
@@ -64,7 +67,8 @@ var effect_data = {
 	Effects.DEATH: {"duration": 5.0, "max_stacks": 1},
 	Effects.ELECTRIFIED: {"duration": 5.0, "max_stacks": 1},
 	Effects.WET: {"duration": 5.0, "max_stacks": 1},
-	Effects.THORNS: {"duration": 5.0, "max_stacks": 1}
+	Effects.THORNS: {"duration": 5.0, "max_stacks": 1},
+	Effects.DARKNESS: {"duration": 5.0, "max_stacks": 1}
 }
 
 @export var type := "Goblin"
@@ -230,6 +234,8 @@ func receiveSpell(dmg: int, spell_effects: Array, damage_type: String = "normal"
 				applyEffect(Effects.WET)
 			"thorns":
 				applyEffect(Effects.THORNS)
+			"darkness":
+				applyEffect(Effects.DARKNESS)
 
 		if is_dead:
 			return
@@ -266,7 +272,8 @@ func applyEffect(curr_effect: int, can_spread: bool = true) -> void:
 			Effects.PLAGUE,
 			Effects.ELECTRIFIED,
 			Effects.WET,
-			Effects.THORNS
+			Effects.THORNS,
+			Effects.DARKNESS
 		]
 
 		var available = []
@@ -491,6 +498,7 @@ func getEffectName(curr_effect: int) -> String:
 		Effects.ELECTRIFIED: return "Electrified"
 		Effects.WET: return "Wet"
 		Effects.THORNS: return "Thorns"
+		Effects.DARKNESS: return "Darkness"
 
 	return "Unknown"
 
@@ -567,7 +575,10 @@ func _process(delta: float) -> void:
 		if attack_timer <= 0.0:
 			attack_timer = attack_interval
 			if player.has_method("hurt"):
-				player.hurt(damage)
+				var hit_damage = damage
+				if Effects.DARKNESS in effects:
+					hit_damage = roundi(damage * DARKNESS_DAMAGE_MULTIPLIER)
+				player.hurt(hit_damage)
 	else:
 		play_anim("Walk")
 
