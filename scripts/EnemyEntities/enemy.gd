@@ -171,7 +171,14 @@ func hurt(dmg: int, damage_type: int = DamageTypes.NORMAL) -> void:
 
 	if damage_type == DamageTypes.ELECTRIC && Effects.WET in effects:
 		final_damage *= 1.5
+	print("Enemy ID: ", get_instance_id(),
+	" | HP before: ", hp,
+	" | Damage received: ", final_damage,
+	" | Time: ", Time.get_ticks_msec())
+
 	hp = max(0, hp - roundi(final_damage))
+
+	print("HP after: ", hp)
 	printStatus()
 	if hp <= 0:
 		is_dead = true

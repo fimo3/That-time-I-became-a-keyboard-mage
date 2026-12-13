@@ -9,15 +9,15 @@ signal wave_finished_spawning(wave_number: int)
 @export var enemies_per_wave: int = 8
 
 @export_group("Spawn Settings")
-@export var spawn_interval: float = 0.9
-@export var spawn_random_delay: float = 0.7
-@export var next_wave_delay: float = 7.5
+@export var spawn_interval: float = 0.3
+@export var spawn_random_delay: float = 0.2
+@export var next_wave_delay: float = 4
 
 @export_group("Special Waves")
 @export var miniboss_every: int = 10
 @export var boss_every: int = 20
 @export var miniboss_speed_increase: int = 2
-@export var boss_speed_increase: int = 4
+@export var boss_speed_increase: int = 5
 
 @onready var wave_text_counter: Label = get_node_or_null("../WaveCounter")
 

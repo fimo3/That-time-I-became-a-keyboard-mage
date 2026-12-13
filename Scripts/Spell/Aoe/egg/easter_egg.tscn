@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://cbwqr4k4eugas"]
 
-[ext_resource type="Script" uid="uid://bklnx73mtaunf" path="res://Scripts/Spell/Aoe/egg/egg.gd" id="1_5sbjj"]
-[ext_resource type="Texture2D" uid="uid://b83jihllivwlj" path="res://Scripts/Spell/Aoe/egg/BoomWizard.png" id="1_p174o"]
-[ext_resource type="Texture2D" uid="uid://bckulnb8wpumt" path="res://Scripts/Spell/Aoe/egg/wizarddown.png" id="2_5sbjj"]
-[ext_resource type="Texture2D" uid="uid://vxpj2aw53ij7" path="res://Scripts/Spell/Aoe/egg/wizardup.png" id="3_sdn7d"]
-[ext_resource type="AudioStream" uid="uid://0sh5r1e4mgwu" path="res://Scripts/Spell/Aoe/egg/aiiiii_more_reverb.mp3" id="5_sdn7d"]
-[ext_resource type="Texture2D" uid="uid://dwccaexehfmdr" path="res://Scripts/Spell/Aoe/egg/papirus.png" id="6_2tuha"]
+[ext_resource type="Script" uid="uid://bklnx73mtaunf" path="res://scripts/Spell/Aoe/egg/egg.gd" id="1_5sbjj"]
+[ext_resource type="Texture2D" uid="uid://b83jihllivwlj" path="res://scripts/Spell/Aoe/egg/BoomWizard.png" id="1_p174o"]
+[ext_resource type="Texture2D" uid="uid://bckulnb8wpumt" path="res://scripts/Spell/Aoe/egg/wizarddown.png" id="2_5sbjj"]
+[ext_resource type="Texture2D" uid="uid://vxpj2aw53ij7" path="res://scripts/Spell/Aoe/egg/wizardup.png" id="3_sdn7d"]
+[ext_resource type="AudioStream" uid="uid://0sh5r1e4mgwu" path="res://scripts/Spell/Aoe/egg/aiiiii_more_reverb.mp3" id="5_sdn7d"]
+[ext_resource type="Texture2D" uid="uid://dwccaexehfmdr" path="res://scripts/Spell/Aoe/egg/papirus.png" id="6_2tuha"]
 
 [sub_resource type="Animation" id="Animation_2tuha"]
 length = 0.001
@@ -120,7 +120,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5, 1, 2),
 "transitions": PackedFloat32Array(1, 1, 2.0705302, 1),
 "update": 0,
-"values": [0.0, -0.3595378259108323, -1.0821041362364843, -12.566370614359172]
+"values": [0.0, -0.3595378259108323, -1.0821041362364845, -12.566370614359172]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
