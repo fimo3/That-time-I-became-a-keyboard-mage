@@ -14,6 +14,9 @@ var duration = 0.0
 var area_size = 64.0
 var max_size = 64.0
 var tick_timer = 0.0
+var damage_interval: float = 1.0
+var damage_over_time: bool = false
+var damage_applied: bool = false
 var damage_type = "normal"
 var shapes = []
 var chain = false
@@ -27,13 +30,17 @@ var pushed = {}
 var visual_nodes = []
 var texture: Texture2D = null
 var collision_node: CollisionShape2D = null
-var skip_enemy_id = 0 # an enemy the projectile already damaged
+var skip_enemy_id = 0 
 
 func setup(data: Dictionary, spell_damage: float, effects: Array) -> void:
 	spell_data = data.duplicate(true)
 	damage = spell_damage * data.get("damage_multiplier", 1.0)
 	spell_effects = effects.duplicate()
 	duration = data.get("duration", default_duration) * data.get("duration_multiplier", 1.0)
+	damage_interval = maxf(0.1, data.get("damage_interval", TICK_INTERVAL))
+	damage_over_time = data.get("damage_over_time", duration > damage_interval)
+	damage_applied = false
+	tick_timer = 0.0
 	max_size = data.get("radius", default_radius) * data.get("radius_multiplier", 1.0)
 	area_size = max_size
 	damage_type = data.get("damage_type", "normal")
@@ -129,18 +136,22 @@ func contains_point(world_position: Vector2) -> bool:
 	return SpellShapes.contains_any(get_shape_list(), world_position - global_position, area_size)
 
 func _process(delta: float) -> void:
+	if duration <= 0.0:
+		queue_free()
+		return
 	if spreading and area_size < max_size:
 		area_size = min(max_size, area_size + spread_rate * delta)
 		update_polygons()
-
 	if slow > 0.0:
 		apply_slow()
-
-	tick_timer -= delta
-	if tick_timer <= 0.0:
-		tick_timer = TICK_INTERVAL
+	if damage_over_time:
+		tick_timer -= delta
+		if tick_timer <= 0.0:
+			tick_timer = damage_interval
+			damage_enemies()
+	elif not damage_applied:
+		damage_applied = true
 		damage_enemies()
-
 	duration -= delta
 	if duration <= 0.0:
 		queue_free()

@@ -22,7 +22,7 @@ const TELEPORT_AREA_SIZE = 96.0
 
 @export var base_spell_damage = 30
 @export var spell_damage_per_level = 5
-@export var base_spell_cooldown = 0.5
+@export var base_spell_cooldown = 1
 @export var cooldown_reduction_per_level = 0.02
 
 var overshield = 0
@@ -50,34 +50,34 @@ var spell_target = {"5T":"target first enemy", "T5":"target first enemy", "6Y":"
 var spell_modifier = {"GB":"chain", "BG":"chain", "HN":"multishot", "NH":"multishot", "JJ":"delayed"}
 
 var spell_data = {
-	"magic missile":{"damage":20.0, "effects":[], "delivery":"projectile"},
-	"earth":{"damage":20.0, "effects":[], "delivery":"projectile"},
-	"fire":{"damage":20.0, "effects":["aflame"], "delivery":"projectile"},
-	"light":{"damage":20.0, "effects":[], "delivery":"projectile"},
-	"gas":{"damage":20.0, "effects":[], "delivery":"area", "radius":80.0, "spread":true},
-	"lightning":{"damage":20.0, "effects":["electrified"], "delivery":"projectile", "damage_type":"electric"},
-	"teleport":{"damage":20.0, "effects":[], "delivery":"utility"},
-	"metal":{"damage":20.0, "effects":[], "delivery":"projectile"},
-	"repair":{"damage":20.0, "effects":[], "delivery":"utility", "heal":20.0, "heal_time":10.0},
-	"ice":{"damage":20.0, "effects":["frost"], "delivery":"projectile"},
-	"boulder":{"damage":20.0, "effects":[], "delivery":"projectile"},
-	"water":{"damage":20.0, "effects":["wet"], "delivery":"projectile", "damage_type":"water"},
-	"dark":{"damage":20.0, "effects":["darkness"], "delivery":"projectile"},
-	"wind":{"damage":20.0, "effects":[], "delivery":"area", "radius":96.0, "duration":0.3, "pushback":3.0},
-	"nature":{"damage":20.0, "effects":["thorns"], "delivery":"area", "echo_hits":1, "echo_multiplier":0.25},
-	"crystal":{"damage":20.0, "effects":[], "delivery":"projectile"}
+	"magic missile":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"earth":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"fire":{"damage":10.0, "effects":["aflame"], "delivery":"projectile"},
+	"light":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"gas":{"damage":10.0, "effects":[], "delivery":"area", "radius":80.0, "spread":true},
+	"lightning":{"damage":10.0, "effects":["electrified"], "delivery":"projectile", "damage_type":"electric"},
+	"teleport":{"damage":10.0, "effects":[], "delivery":"utility"},
+	"metal":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"repair":{"damage":10.0, "effects":[], "delivery":"utility", "heal":20.0, "heal_time":10.0},
+	"ice":{"damage":10.0, "effects":["frost"], "delivery":"projectile"},
+	"boulder":{"damage":10.0, "effects":[], "delivery":"projectile"},
+	"water":{"damage":10.0, "effects":["wet"], "delivery":"projectile", "damage_type":"water"},
+	"dark":{"damage":10.0, "effects":["darkness"], "delivery":"projectile"},
+	"wind":{"damage":10.0, "effects":[], "delivery":"area", "radius":96.0, "duration":0.3, "pushback":3.0},
+	"nature":{"damage":10.0, "effects":["thorns"], "delivery":"area", "echo_hits":1, "echo_multiplier":0.25},
+	"crystal":{"damage":10.0, "effects":[], "delivery":"projectile"}
 }
 
 var combination_data = {
-	"ice|magic missile":{"name":"icicles", "damage":30, "effects":["frost"], "delivery":"projectile", "multishot":3, "spread_angle":8.0},
-	"boulder|magic missile":{"name":"normal missile", "damage":30, "effects":[], "delivery":"projectile", "explosion_radius":48.0},
-	"earth|water":{"name":"mud", "damage":25, "effects":["wet"], "delivery":"area", "damage_type":"water", "slow":0.8, "duration":5.0, "radius":64.0},
-	"fire|gas":{"name":"explosion", "damage":30, "effects":["aflame"], "delivery":"area", "radius":128.0, "duration":0.2},
+	"ice|magic missile":{"name":"icicles", "damage":20, "effects":["frost"], "delivery":"projectile", "multishot":3, "spread_angle":8.0},
+	"boulder|magic missile":{"name":"normal missile", "damage":20, "effects":[], "delivery":"projectile", "explosion_radius":48.0},
+	"earth|water":{"name":"mud", "damage":15, "effects":["wet"], "delivery":"area", "damage_type":"water", "slow":0.8, "duration":5.0, "radius":64.0},
+	"fire|gas":{"name":"explosion", "damage":15, "effects":["aflame"], "delivery":"area", "radius":128.0, "duration":0.2},
 	"boulder|fire":{"name":"fireboulder", "damage":25, "effects":["aflame"], "delivery":"projectile", "explosion_radius":48.0},
 	"fire|water":{"name":"steam", "damage":15, "effects":["wet"], "delivery":"area", "damage_type":"water", "slow":0.15, "radius":80.0, "duration":5.0, "spread":true},
 	"light|repair":{"name":"overshield", "damage":0.0, "effects":[], "delivery":"utility", "shield":25},
-	"crystal|light":{"name":"rays of shine", "damage":25, "effects":[], "delivery":"projectile", "multishot":3, "homing":false, "pierce":99, "spread_angle":10.0},
-	"dark|gas":{"name":"poisonous gas", "damage":35, "effects":["poison"], "delivery":"area", "radius":80.0, "spread":true, "duration_multiplier":0.7},
+	"crystal|light":{"name":"rays of shine", "damage":15, "effects":[], "delivery":"projectile", "multishot":3, "homing":false, "pierce":99, "spread_angle":10.0},
+	"dark|gas":{"name":"poisonous gas", "damage":20, "effects":["poison"], "delivery":"area", "radius":80.0, "spread":true, "duration_multiplier":0.7},
 	"gas|wind":{"name":"gas blanket", "damage":15, "effects":[], "delivery":"area", "radius":80.0, "spread":true, "spread_multiplier":2.0},
 	"lightning|metal":{"name":"shock", "damage":25, "effects":["electrified"], "delivery":"projectile", "damage_type":"electric"},
 	"lightning|water":{"name":"shocking", "damage":20, "effects":["electrified"], "delivery":"area", "damage_type":"electric", "radius":64.0, "duration":0.2},

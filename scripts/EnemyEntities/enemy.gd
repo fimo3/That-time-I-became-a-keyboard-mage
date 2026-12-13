@@ -75,8 +75,8 @@ var effect_data = {
 @export var hp := 100
 @export var max_hp := 100
 @export var damage := 15
-@export var speed := 30.0
-@export var speed_bonus_scale := 1.1
+@export var speed := 23.0
+@export var speed_bonus_scale := 1.2
 @export var xp := 10
 @export var level := 1
 @export var damage_upgrade := 1.1
@@ -91,19 +91,19 @@ var effect_data = {
 var animated_sprite: AnimatedSprite2D
 
 var active_effects = {}
-var current_speed = 30.0
+var current_speed = 23.0
 var can_move = true
 var can_act = true
 var confused_target: Node2D
 var confusion_radius = 1.2
 var is_dead = false
 var slow_multiplier = 1.2
-var slow_time = 0.0
-var chain_pending = 0
-var attack_timer = 0.0
+var slow_time = 1
+var chain_pending = 1
+var attack_timer = 1
 var in_attack_range = false
 var position_history = []
-var history_timer = 0.0
+var history_timer = 1
 var current_tint = Color.WHITE
 
 func add_speed_bonus(amount) -> void:

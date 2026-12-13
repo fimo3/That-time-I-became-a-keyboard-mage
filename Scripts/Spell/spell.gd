@@ -1,7 +1,7 @@
 extends Area2D
 
-@export var speed = 800.0
-@export var lifetime = 7.0
+@export var speed = 900.0
+@export var lifetime = 5.0
 @export var default_impact_size = 64.0
 @export var hit_radius = 24.0
 
@@ -137,12 +137,14 @@ func hit_target(hit: Node2D) -> void:
 	already_hit.append(hit)
 	var hit_pos = hit.global_position
 	var hit_id = hit.get_instance_id()
-	hit_enemy(hit)
 	if area_on_hit:
+		if spell_data.get("delivery", "projectile") != "area":
+			hit_enemy(hit)
 		if not area_spawned:
 			area_spawned = true
 			call_deferred("spawn_hit_area", hit_pos, hit_id)
 	else:
+		hit_enemy(hit)
 		impact_burst(hit)
 	pierce_left -= 1
 	if pierce_left <= 0:
@@ -170,15 +172,14 @@ func impact_burst(primary: Node2D) -> void:
 	var explosion_size = spell_data.get("explosion_radius", 0.0)
 	if shapes.is_empty() and explosion_size <= 0.0:
 		return
-
 	if shapes.is_empty():
 		shapes = ["circle"]
-
 	var burst_size = explosion_size if explosion_size > 0.0 else default_impact_size
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or enemy == primary or enemy in already_hit or enemy.is_dead:
 			continue
 		if SpellShapes.contains_any(shapes, enemy.global_position - global_position, burst_size):
+			already_hit.append(enemy)
 			hit_enemy(enemy)
 
 func get_next_target() -> Node2D:
