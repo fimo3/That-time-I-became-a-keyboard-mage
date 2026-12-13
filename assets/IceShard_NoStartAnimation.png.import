@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqosc6v0u7ol6"
-path="res://.godot/imported/IceShard_NoStartAnimation.png-c5bed367a0b571695b5cd4d907011963.ctex"
+path="res://.godot/imported/IceShard_NoStartAnimation.png-60e389dacc60b7f9d374b3f47890c0c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/IceShard_NoStartAnimation.png"
-dest_files=["res://.godot/imported/IceShard_NoStartAnimation.png-c5bed367a0b571695b5cd4d907011963.ctex"]
+source_file="res://assets/IceShard_NoStartAnimation.png"
+dest_files=["res://.godot/imported/IceShard_NoStartAnimation.png-60e389dacc60b7f9d374b3f47890c0c9.ctex"]
 
 [params]
 

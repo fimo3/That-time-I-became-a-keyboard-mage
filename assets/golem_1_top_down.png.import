@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://beakor8ruvltu"
-path="res://.godot/imported/golem_1_top_down.png-e3ae1192288b115991d8e64c63c7fbd2.ctex"
+path="res://.godot/imported/golem_1_top_down.png-d2b2236301109bdb53463997c0abc9ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/golem_1_top_down.png"
-dest_files=["res://.godot/imported/golem_1_top_down.png-e3ae1192288b115991d8e64c63c7fbd2.ctex"]
+source_file="res://assets/golem_1_top_down.png"
+dest_files=["res://.godot/imported/golem_1_top_down.png-d2b2236301109bdb53463997c0abc9ec.ctex"]
 
 [params]
 
