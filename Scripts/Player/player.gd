@@ -1,6 +1,7 @@
 extends Area2D
 
 signal died
+signal xp_gained(amount: int)
 
 const MAX_SPELL_LENGTH = 6
 const MULTISHOT_COUNT = 3
@@ -17,6 +18,7 @@ const TELEPORT_AREA_SIZE = 96.0
 @export var upgrade_damage = 0
 @export var spell_scene: PackedScene
 @export var area_spell_scene: PackedScene
+@export var upgrade_manager: Node # leave empty to unlock every spell and skip bonuses
 
 @export var base_spell_damage = 10
 @export var spell_damage_per_level = 2
@@ -37,6 +39,7 @@ var selected_modifier = ""
 var cooldowns = {}
 var heal_queue = []
 var heal_accum = 0.0
+var regen_accum = 0.0
 
 var spell_types = {"1":"magic missile", "2":"earth", "Q":"fire", "W":"light", "A":"gas", "S":"lightning", "Z":"teleport", "X":"metal", "-":"repair", "=":"ice", "[":"boulder", "]":"water", ";":"dark", "'":"wind", ".":"nature", "/":"crystal"}
 var spell_casting_area = {"3":"square", "4":"circle", "E":"triangle left", "R":"triangle right", "D":"rectangle long", "F":"rectangle tall", "C":"line x", "V":"line y"}
@@ -168,6 +171,7 @@ func _process(delta: float) -> void:
 		cooldowns[spell_name] = max(0.0, cooldowns[spell_name] - delta)
 
 	process_healing(delta)
+	process_regen(delta)
 
 func process_healing(delta: float) -> void:
 	if is_dead || heal_queue.is_empty():
@@ -185,8 +189,39 @@ func process_healing(delta: float) -> void:
 		heal_accum -= whole
 		heal(whole)
 
+func process_regen(delta: float) -> void:
+	if is_dead or upgrade_manager == null:
+		return
+	var rate = upgrade_manager.hp_regen_per_second
+	if rate <= 0.0 or hp >= max_hp:
+		return
+	regen_accum += rate * delta
+	var whole = int(regen_accum)
+	if whole > 0:
+		regen_accum -= whole
+		heal(whole)
+
 func start_heal(total: float, seconds: float) -> void:
 	heal_queue.append({"rate": total / seconds, "time": seconds})
+
+# ---------- upgrades ----------
+
+func is_spell_unlocked(spell_name: String) -> bool:
+	return upgrade_manager == null or spell_name in upgrade_manager.unlocked_spells
+
+# sums one upgrade table over the spell types in the current cast
+func spell_bonus(table_name: String) -> float:
+	if upgrade_manager == null:
+		return 0.0
+	var table = upgrade_manager.get(table_name)
+	if table == null:
+		return 0.0
+	var total = 0.0
+	for type_name in selected_types:
+		total += table.get(type_name, 0.0)
+	return total
+
+# ---------- spell building ----------
 
 func process_spell() -> void:
 	selected_types.clear()
@@ -216,8 +251,11 @@ func process_spell() -> void:
 		var key = letters_pressed[i]
 
 		if spell_types.has(key):
-			if selected_types.size() < 2 && spell_types[key] not in selected_types:
-				selected_types.append(spell_types[key])
+			var type_name = spell_types[key]
+			if not is_spell_unlocked(type_name):
+				print("Spell locked: ", type_name)
+			elif selected_types.size() < 2 && type_name not in selected_types:
+				selected_types.append(type_name)
 		elif spell_casting_area.has(key):
 			if selected_areas.size() < 2 && spell_casting_area[key] not in selected_areas:
 				selected_areas.append(spell_casting_area[key])
@@ -250,13 +288,14 @@ func cast_spell() -> void:
 		return
 
 	var spell_name = data["name"]
-	var cooldown = max(0.1, base_spell_cooldown - cooldown_reduction_per_level * (level - 1))
+	var cd_cut = clamp(spell_bonus("spell_cd_reduction"), 0.0, 0.9)
+	var cooldown = max(0.1, (base_spell_cooldown - cooldown_reduction_per_level * (level - 1)) * (1.0 - cd_cut))
 
 	if cooldowns.get(spell_name, 0.0) > 0.0:
 		print("Spell on cooldown: ", cooldowns[spell_name])
 		return
 
-	var damage = (base_spell_damage + spell_damage_per_level * (level - 1) + upgrade_damage) * data.get("damage", 1.0)
+	var damage = (base_spell_damage + spell_damage_per_level * (level - 1) + upgrade_damage) * data.get("damage", 1.0) * (1.0 + spell_bonus("spell_damage_bonus"))
 	var spell_effects = data.get("effects", []).duplicate()
 
 	for fx in selected_fxs:
@@ -265,6 +304,7 @@ func cast_spell() -> void:
 
 	data["modifier"] = selected_modifier
 	data["areas"] = selected_areas.duplicate()
+	data["duration_multiplier"] = data.get("duration_multiplier", 1.0) * (1.0 + spell_bonus("spell_duration_bonus"))
 
 	var cast = {
 		"data": data,
@@ -349,6 +389,8 @@ func merge_without_combo() -> Dictionary:
 		merged["echo_multiplier"] = echo_multiplier
 	return merged
 
+# ---------- firing ----------
+
 func run_cast(cast: Dictionary) -> bool:
 	var data = cast["data"]
 	var multishot = cast["modifier"] == "multishot"
@@ -429,6 +471,8 @@ func teleport_enemies(data: Dictionary, target_mode: String) -> void:
 	for i in range(pool.size()):
 		pool[i].teleportTo(positions[i])
 
+# ---------- targeting ----------
+
 func alive_enemies() -> Array:
 	var result = []
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -461,6 +505,8 @@ func get_spell_target(mode: String) -> Node2D:
 		_:
 			return valid_enemies.pick_random()
 
+# ---------- health and xp ----------
+
 func hurt(dmg: int) -> void:
 	if is_dead:
 		return
@@ -483,6 +529,7 @@ func heal(amount: int) -> void:
 
 func gainXP(amount: int) -> void:
 	xp += amount
+	xp_gained.emit(amount)
 	print("Player HP: ", hp, "/", max_hp, " | Overshield: ", overshield, " | XP: ", xp)
 
 func is_valid_letter(letter: String) -> bool:

@@ -3,10 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://bb5a8m3xjb4ix" path="res://Scenes/player.tscn" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://d3os35c5yg8r7" path="res://Scenes/spell.tscn" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://c7gdfwiqy0whr" path="res://Scenes/area_spell.tscn" id="4_kry3j"]
-[ext_resource type="PackedScene" uid="uid://ksfyrnm3kmhp" path="res://Scenes/mini_boss.tscn" id="5_6bp64"]
 [ext_resource type="Script" uid="uid://qfso4mfj8ybd" path="res://Scripts/Waves/enemy_spawner.gd" id="6_6bp64"]
+[ext_resource type="Script" uid="uid://dycbcsvbhhjt5" path="res://Scripts/Xp/xpleves.gd" id="7_6bp64"]
 [ext_resource type="Script" uid="uid://it6o7yqwkv0f" path="res://Scripts/Waves/wave_manager.gd" id="7_344ge"]
 [ext_resource type="PackedScene" uid="uid://i7k4q07ne25o" path="res://Scenes/pause_menu.tscn" id="8_344ge"]
+[ext_resource type="Script" uid="uid://dto3xifiy4hb2" path="res://Scripts/Xp/randomiser.gd" id="8_ynf5e"]
+[ext_resource type="Script" uid="uid://rmjqrrfoexl3" path="res://Scripts/Xp/upgrade_ui.gd" id="9_ynf5e"]
 
 [node name="Main" type="Node2D" unique_id=1814732167]
 
@@ -19,12 +21,21 @@ area_spell_scene = ExtResource("4_kry3j")
 
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=710470456]
 script = ExtResource("6_6bp64")
-miniboss_scene = ExtResource("5_6bp64")
-miniboss_scale = Vector2(1, 1)
 
 [node name="WaveManager" type="Node2D" parent="." unique_id=1500936760]
 script = ExtResource("7_344ge")
 
+[node name="XPManager" type="Node2D" parent="." unique_id=2032391965]
+script = ExtResource("7_6bp64")
+
+[node name="UpgradeManager" type="Node2D" parent="." unique_id=480453713 node_paths=PackedStringArray("xp_manager")]
+script = ExtResource("8_ynf5e")
+xp_manager = NodePath("../XPManager")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1355595274]
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1560250963 instance=ExtResource("8_344ge")]
+
+[node name="UpgradeUI" type="CanvasLayer" parent="." unique_id=608872758 node_paths=PackedStringArray("upgrade_manager")]
+script = ExtResource("9_ynf5e")
+upgrade_manager = NodePath("../UpgradeManager")
