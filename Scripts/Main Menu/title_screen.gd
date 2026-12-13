@@ -4,6 +4,7 @@ class_name TutorialToggle
 static var enabled: bool = false;
 
 @onready var anim = $AnimationPlayer
+
 #WARRNING - mn slojen code ahead!
 
 func _process(_delta: float) -> void:

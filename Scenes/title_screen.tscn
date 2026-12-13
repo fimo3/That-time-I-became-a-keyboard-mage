@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://x3wxqpmo36ck" path="res://Assets/keyboard button image.png" id="3_12m1t"]
 [ext_resource type="Texture2D" uid="uid://5w0g60gvqyfn" path="res://Assets/title _ ig.png" id="4_6vd4x"]
 [ext_resource type="Texture2D" uid="uid://bhlfbkf33scbv" path="res://Assets/Wizard.png" id="5_12m1t"]
+[ext_resource type="AudioStream" uid="uid://chg34ce0aamwh" path="res://Music/Main Menu.mp3" id="6_12m1t"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hafda"]
 texture = ExtResource("3_12m1t")
@@ -164,6 +165,10 @@ position = Vector2(257, 648)
 position = Vector2(156, -381)
 scale = Vector2(0.3217741, 0.3217742)
 texture = ExtResource("5_12m1t")
+
+[node name="audio" type="AudioStreamPlayer2D" parent="." unique_id=439961214]
+stream = ExtResource("6_12m1t")
+autoplay = true
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="BookletButton" to="." method="_on_booklet_button_pressed"]

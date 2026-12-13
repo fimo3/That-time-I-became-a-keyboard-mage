@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://canxtibnqlog0"
+path="res://.godot/imported/Combat 2.mp3-16d7a3b785c358a1d793384d363f20d9.mp3str"
+
+[deps]
+
+source_file="res://Music/Combat 2.mp3"
+dest_files=["res://.godot/imported/Combat 2.mp3-16d7a3b785c358a1d793384d363f20d9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
