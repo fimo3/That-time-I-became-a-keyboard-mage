@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://e0wglkxmfsiy"]
+
+[ext_resource type="Script" uid="uid://beqn6mxuvy5wi" path="res://spellbook.gd" id="1_sv8os"]
+
+[node name="spellbook" type="CanvasLayer" unique_id=79730797]
+script = ExtResource("1_sv8os")
