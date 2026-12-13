@@ -22,11 +22,11 @@ const KEY_NAMES = {
 
 const SPELL_KEYS: Array[String] = ["1", "2", "Q", "W", "A", "S", "Z", "X", "-", "=", "[", "]", ";", "'", ".", "/"]
 const DURATION_EFFECTS: Array[String] = ["aflame", "poison", "confusion", "stunned", "bleed", "frost", "plague", "electrified", "wet", "thorns"]
-const MIN_ENEMY_HP_MULTIPLIER = 0.3
+const MIN_ENEMY_HP_MULTIPLIER = 1.3
 
 var unlocked_keys: Array[String] = ["Q", "W", "E", "R", "T", "5"]
 var hp_regen_per_minute: float = 0.0
-var enemy_hp_multiplier: float = 1.0
+var enemy_hp_multiplier: float = 1.5
 var spell_damage_bonus: Dictionary[String, float] = {}
 var spell_cd_reduction: Dictionary[String, float] = {}
 var effect_duration_bonus: Dictionary[String, float] = {}
