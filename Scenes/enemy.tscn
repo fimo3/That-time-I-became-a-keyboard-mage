@@ -8,6 +8,7 @@ size = Vector2(27.75, 40)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=209700674]
 script = ExtResource("1_haro7")
+speed = 15.0
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=2137923545]
 shape = SubResource("RectangleShape2D_3rewm")

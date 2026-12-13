@@ -11,6 +11,7 @@
 [ext_resource type="FontFile" uid="uid://bn4lh1sgcwmqa" path="res://Assets/NewRocker-Regular.ttf" id="8_ynf5e"]
 [ext_resource type="Script" uid="uid://rmjqrrfoexl3" path="res://Scripts/Xp/upgrade_ui.gd" id="9_ynf5e2"]
 [ext_resource type="Script" uid="uid://dto3xifiy4hb2" path="res://Scripts/Xp/randomiser.gd" id="10_rand1"]
+[ext_resource type="Texture2D" uid="uid://db4rrwmv18jq8" path="res://Assets/Lvl_up_menu.png" id="12_6iyac"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4pm53"]
 
@@ -60,3 +61,37 @@ horizontal_alignment = 1
 [node name="UpgradeUI" type="CanvasLayer" parent="." unique_id=608872758 node_paths=PackedStringArray("upgrade_manager")]
 script = ExtResource("9_ynf5e2")
 upgrade_manager = NodePath("../UpgradeManager")
+upgrade_panel_texture = ExtResource("12_6iyac")
+
+[node name="Panel" type="Panel" parent="UpgradeUI" unique_id=77342100]
+anchors_preset = -1
+anchor_right = 0.994
+anchor_bottom = 0.994
+offset_left = 128.0
+offset_top = 80.0
+offset_right = -117.08801
+offset_bottom = -84.112
+
+[node name="Content" type="VBoxContainer" parent="UpgradeUI/Panel" unique_id=1627777358]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = 65.0
+offset_right = -35.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="UpgradeUI/Panel/Content" unique_id=1981949699]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_ynf5e")
+theme_override_font_sizes/font_size = 41
+text = "LEVEL UP!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Upgrades" type="HBoxContainer" parent="UpgradeUI/Panel/Content" unique_id=2007954576]
+layout_mode = 2
+alignment = 1
