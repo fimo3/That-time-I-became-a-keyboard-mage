@@ -1,3 +1,104 @@
 [gd_scene format=3 uid="uid://ihg3haribh72"]
 
-[node name="Comics" type="Node2D" unique_id=778044416]
+[ext_resource type="Script" uid="uid://cctwn2u6tc6sw" path="res://Scripts/comics/comics.gd" id="1_2x54f"]
+[ext_resource type="FontFile" uid="uid://dfbw7fdxi8y0g" path="res://Assets/NewRocker-Regular.ttf" id="2_okeg0"]
+[ext_resource type="Texture2D" uid="uid://bp4siqlgl47c4" path="res://Assets/QUirt.png" id="2_pjib0"]
+[ext_resource type="Texture2D" uid="uid://c2ptssgq2arig" path="res://Assets/CreepyWizard.png" id="3_okeg0"]
+[ext_resource type="Texture2D" uid="uid://b25smyfyssi8q" path="res://Assets/Screenshot_2026-07-31_225159.png" id="4_eglya"]
+[ext_resource type="Texture2D" uid="uid://2u6lskr1e4r3" path="res://Assets/BoomWizard.png" id="5_06po4"]
+[ext_resource type="Texture2D" uid="uid://cvrw8ia8faux5" path="res://Assets/Burning.png" id="6_15m06"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rewm"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3rewm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pjib0")
+}],
+"loop": 0,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_okeg0")
+}],
+"loop": 0,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_eglya")
+}],
+"loop": 0,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_06po4")
+}],
+"loop": 0,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_15m06")
+}],
+"loop": 0,
+"name": &"5",
+"speed": 5.0
+}]
+
+[node name="Comics" type="CanvasLayer" unique_id=35500130]
+script = ExtResource("1_2x54f")
+
+[node name="MarginContainer" type="Control" parent="." unique_id=47319349]
+layout_mode = 3
+anchor_left = 0.264
+anchor_top = 0.79300004
+anchor_right = 0.75600004
+anchor_bottom = 0.994
+offset_left = -0.12799072
+offset_top = 0.13598633
+offset_right = 0.08795166
+offset_bottom = 3.8880005
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=989284803]
+layout_mode = 0
+offset_right = 567.0
+offset_bottom = 134.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3rewm")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1441433191]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 11.0
+offset_right = -14.0
+offset_bottom = -14.0
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/HBoxContainer" unique_id=1681843717]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_okeg0")
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+
+[node name="picture" type="AnimatedSprite2D" parent="." unique_id=1186849026]
+z_index = -1
+position = Vector2(570, 324)
+scale = Vector2(0.2615503, 0.2615503)
+sprite_frames = SubResource("SpriteFrames_3rewm")
+animation = &"4"
