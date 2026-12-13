@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brroe2ova52ce"
-path="res://.godot/imported/Wizard.png-c1046027561c973b260b2247fd3c4e15.ctex"
+path="res://.godot/imported/Wizard.png-ca2ae6a4c3c02411f2addbe2fb25e208.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scripts/Spell/Aoe/egg/Wizard.png"
-dest_files=["res://.godot/imported/Wizard.png-c1046027561c973b260b2247fd3c4e15.ctex"]
+source_file="res://scripts/Spell/Aoe/egg/Wizard.png"
+dest_files=["res://.godot/imported/Wizard.png-ca2ae6a4c3c02411f2addbe2fb25e208.ctex"]
 
 [params]
 

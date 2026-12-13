@@ -57,36 +57,36 @@ var effect = {
 }
 
 var effect_data = {
-	Effects.AFLAME: {"duration": 5.0, "damage": 5.0, "damage_per_level": 0.0, "interval": 1.0, "max_stacks": 1},
-	Effects.POISON: {"duration": 5.0, "percent": 0.02, "damage_per_level": 0.0, "interval": 1.0, "max_stacks": 1},
-	Effects.CONFUSION: {"duration": 5.0, "max_stacks": 1, "max_radius": 200.0, "growth": 50.0, "attack_interval": 1.0, "attacks": 3, "damage_multiplier": 300.0},
-	Effects.STUNNED: {"duration": 5.0, "max_stacks": 1},
-	Effects.BLEED: {"duration": 5.0, "damage": 5.0, "damage_per_level": 0.0, "interval": 1.0, "max_stacks": 10},
-	Effects.FROST: {"duration": 5.0, "max_stacks": 3},
-	Effects.PLAGUE: {"duration": 5.0, "damage": 2.0, "damage_per_level": 0.0, "interval": 1.0, "max_stacks": 1, "radius": 200.0, "spread_targets": 3},
+	Effects.AFLAME: {"duration": 5.0, "damage": 20.0, "damage_per_level": 4.5 , "interval": 1.0, "max_stacks": 1},
+	Effects.POISON: {"duration": 5.0, "percent": 5, "damage_per_level": 4.5, "interval": 0.2, "max_stacks": 1},
+	Effects.CONFUSION: {"duration": 5.0, "max_stacks": 1, "max_radius": 200.0, "growth": 50.0, "attack_interval": 1.0, "attacks": 15, "damage_multiplier": 300.0},
+	Effects.STUNNED: {"duration": 5.0, "max_stacks": 3},
+	Effects.BLEED: {"duration": 8.0, "damage": 15.0, "damage_per_level": 8.0, "interval": 0.5, "max_stacks": 18},
+	Effects.FROST: {"duration": 7.0, "max_stacks": 3},
+	Effects.PLAGUE: {"duration": 5.0, "damage": 2.0, "damage_per_level": 5, "interval": 0.7, "max_stacks": 1, "radius": 300.0, "spread_targets": 9},
 	Effects.DEATH: {"duration": 5.0, "max_stacks": 1},
 	Effects.ELECTRIFIED: {"duration": 5.0, "max_stacks": 1},
-	Effects.WET: {"duration": 5.0, "max_stacks": 1},
-	Effects.THORNS: {"duration": 5.0, "max_stacks": 1},
-	Effects.DARKNESS: {"duration": 5.0, "max_stacks": 1}
+	Effects.WET: {"duration": 10.0, "max_stacks": 1},
+	Effects.THORNS: {"duration": 10.0, "max_stacks": 1},
+	Effects.DARKNESS: {"duration": 15.0, "max_stacks": 1}
 }
 
 @export var type := "Goblin"
 @export var hp := 100
 @export var max_hp := 100
-@export var damage := 10
+@export var damage := 15
 @export var speed := 30.0
-@export var speed_bonus_scale := 1.0
+@export var speed_bonus_scale := 1.1
 @export var xp := 10
 @export var level := 1
-@export var damage_upgrade := 0.0
+@export var damage_upgrade := 1.1
 @export var is_basic := true
 @export var effectStack: Dictionary[int, int] = {}
 @export var effects: Array[int] = []
 @export var immunity: Array[int] = []
 @export var direction := Vector2(1, 0)
-@export var attack_range := 40.0
-@export var attack_interval := 1.0
+@export var attack_range := 30.0
+@export var attack_interval := 1.5
 
 var animated_sprite: AnimatedSprite2D
 
@@ -95,9 +95,9 @@ var current_speed = 30.0
 var can_move = true
 var can_act = true
 var confused_target: Node2D
-var confusion_radius = 0.0
+var confusion_radius = 1.2
 var is_dead = false
-var slow_multiplier = 1.0
+var slow_multiplier = 1.2
 var slow_time = 0.0
 var chain_pending = 0
 var attack_timer = 0.0

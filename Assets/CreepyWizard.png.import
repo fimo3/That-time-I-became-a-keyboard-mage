@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2ptssgq2arig"
-path="res://.godot/imported/CreepyWizard.png-e4fb840a5cd8f2206fedd8bca419c8af.ctex"
+path="res://.godot/imported/CreepyWizard.png-aa0cd8ca3c8e328eb5d984cc18ac7692.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/CreepyWizard.png"
-dest_files=["res://.godot/imported/CreepyWizard.png-e4fb840a5cd8f2206fedd8bca419c8af.ctex"]
+source_file="res://assets/CreepyWizard.png"
+dest_files=["res://.godot/imported/CreepyWizard.png-aa0cd8ca3c8e328eb5d984cc18ac7692.ctex"]
 
 [params]
 
