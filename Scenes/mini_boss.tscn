@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ksfyrnm3kmhp"]
+
+[ext_resource type="Script" uid="uid://cvuvgc58mgd86" path="res://Scripts/EnemyEntities/enemy.gd" id="1_4q76j"]
+[ext_resource type="SpriteFrames" uid="uid://bmp73qrrpmvn6" path="res://enemy_sprite_sheet.tres" id="1_21y45"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4pm53"]
+size = Vector2(40, 120)
+
+[node name="MiniBoss" type="CharacterBody2D" unique_id=1694145539]
+script = ExtResource("1_4q76j")
+type = "Golem"
+hp = 200
+max_hp = 200
+damage = 30
+speed = 20.0
+xp = 40
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=77909675]
+scale = Vector2(0.1, 0.1)
+sprite_frames = ExtResource("1_21y45")
+animation = &"Golem_Walk"
+frame_progress = 0.8831516
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=894194548]
+shape = SubResource("RectangleShape2D_4pm53")

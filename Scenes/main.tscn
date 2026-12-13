@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bb5a8m3xjb4ix" path="res://Scenes/player.tscn" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://d3os35c5yg8r7" path="res://Scenes/spell.tscn" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://c7gdfwiqy0whr" path="res://Scenes/area_spell.tscn" id="4_kry3j"]
-[ext_resource type="PackedScene" uid="uid://dnwa57e4yyov" path="res://Scenes/enemy.tscn" id="5_kry3j"]
+[ext_resource type="PackedScene" uid="uid://ksfyrnm3kmhp" path="res://Scenes/mini_boss.tscn" id="5_6bp64"]
 [ext_resource type="Script" uid="uid://qfso4mfj8ybd" path="res://Scripts/Waves/enemy_spawner.gd" id="6_6bp64"]
 [ext_resource type="Script" uid="uid://it6o7yqwkv0f" path="res://Scripts/Waves/wave_manager.gd" id="7_344ge"]
 [ext_resource type="PackedScene" uid="uid://i7k4q07ne25o" path="res://Scenes/pause_menu.tscn" id="8_344ge"]
@@ -17,11 +17,10 @@ scale = Vector2(0.34, 0.34)
 spell_scene = ExtResource("3_jjvhh")
 area_spell_scene = ExtResource("4_kry3j")
 
-[node name="Enemy" parent="." unique_id=209700674 instance=ExtResource("5_kry3j")]
-position = Vector2(78, 227)
-
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=710470456]
 script = ExtResource("6_6bp64")
+miniboss_scene = ExtResource("5_6bp64")
+miniboss_scale = Vector2(1, 1)
 
 [node name="WaveManager" type="Node2D" parent="." unique_id=1500936760]
 script = ExtResource("7_344ge")
