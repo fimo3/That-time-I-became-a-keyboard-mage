@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgfd1d1ece6fb"
-path="res://.godot/imported/Metal.png-093986415b807cab5efa904f49c9f54c.ctex"
+path="res://.godot/imported/Metal.png-ca9694a2417172485d5e43eec1e755f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Metal.png"
-dest_files=["res://.godot/imported/Metal.png-093986415b807cab5efa904f49c9f54c.ctex"]
+source_file="res://Assets/Metal.png"
+dest_files=["res://.godot/imported/Metal.png-ca9694a2417172485d5e43eec1e755f4.ctex"]
 
 [params]
 

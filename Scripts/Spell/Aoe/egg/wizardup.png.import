@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vxpj2aw53ij7"
-path="res://.godot/imported/wizardup.png-a1f806a85625ec0479c3c5687346c7c8.ctex"
+path="res://.godot/imported/wizardup.png-2e5ff5627f7c626aff0e62c2e1aee053.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scripts/Spell/Aoe/egg/wizardup.png"
-dest_files=["res://.godot/imported/wizardup.png-a1f806a85625ec0479c3c5687346c7c8.ctex"]
+source_file="res://Scripts/Spell/Aoe/egg/wizardup.png"
+dest_files=["res://.godot/imported/wizardup.png-2e5ff5627f7c626aff0e62c2e1aee053.ctex"]
 
 [params]
 

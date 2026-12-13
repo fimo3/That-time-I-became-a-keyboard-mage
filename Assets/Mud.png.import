@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bd21pa37eiets"
-path="res://.godot/imported/Mud.png-213bcae11e2cd838634480a438052019.ctex"
+path="res://.godot/imported/Mud.png-3271202317180a691a8f8a4e2c46c4de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Mud.png"
-dest_files=["res://.godot/imported/Mud.png-213bcae11e2cd838634480a438052019.ctex"]
+source_file="res://Assets/Mud.png"
+dest_files=["res://.godot/imported/Mud.png-3271202317180a691a8f8a4e2c46c4de.ctex"]
 
 [params]
 

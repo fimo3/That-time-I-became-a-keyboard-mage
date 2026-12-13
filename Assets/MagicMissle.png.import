@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://duqcjpe0e76ds"
-path="res://.godot/imported/MagicMissle.png-529cca13d91b7671d3764987878539f2.ctex"
+path="res://.godot/imported/MagicMissle.png-0b164923a7ab0236e8008628a1c011b8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/MagicMissle.png"
-dest_files=["res://.godot/imported/MagicMissle.png-529cca13d91b7671d3764987878539f2.ctex"]
+source_file="res://Assets/MagicMissle.png"
+dest_files=["res://.godot/imported/MagicMissle.png-0b164923a7ab0236e8008628a1c011b8.ctex"]
 
 [params]
 

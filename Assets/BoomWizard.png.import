@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2u6lskr1e4r3"
-path="res://.godot/imported/BoomWizard.png-180bb1ee4f750277ffc91c31d579ccdb.ctex"
+path="res://.godot/imported/BoomWizard.png-81b0e382d4b088a7e75f41fc5e1fc9c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/BoomWizard.png"
-dest_files=["res://.godot/imported/BoomWizard.png-180bb1ee4f750277ffc91c31d579ccdb.ctex"]
+source_file="res://Assets/BoomWizard.png"
+dest_files=["res://.godot/imported/BoomWizard.png-81b0e382d4b088a7e75f41fc5e1fc9c6.ctex"]
 
 [params]
 

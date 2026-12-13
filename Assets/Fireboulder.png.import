@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0wnwn1fpuby5"
-path="res://.godot/imported/Fireboulder.png-8aaed2fc1569267b1ec2b7fe4991a67a.ctex"
+path="res://.godot/imported/Fireboulder.png-94eb66fb46c2276129aa002373019200.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Fireboulder.png"
-dest_files=["res://.godot/imported/Fireboulder.png-8aaed2fc1569267b1ec2b7fe4991a67a.ctex"]
+source_file="res://Assets/Fireboulder.png"
+dest_files=["res://.godot/imported/Fireboulder.png-94eb66fb46c2276129aa002373019200.ctex"]
 
 [params]
 

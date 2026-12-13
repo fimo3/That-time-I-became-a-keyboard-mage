@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvnjyse6fubut"
-path="res://.godot/imported/PoisonousGasDark.png-c077931d05d89f179856cf2151449754.ctex"
+path="res://.godot/imported/PoisonousGasDark.png-2629cfe8ac9f355a83c5687db0e97f55.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/PoisonousGasDark.png"
-dest_files=["res://.godot/imported/PoisonousGasDark.png-c077931d05d89f179856cf2151449754.ctex"]
+source_file="res://Assets/PoisonousGasDark.png"
+dest_files=["res://.godot/imported/PoisonousGasDark.png-2629cfe8ac9f355a83c5687db0e97f55.ctex"]
 
 [params]
 
