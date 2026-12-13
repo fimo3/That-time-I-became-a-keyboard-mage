@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://i7k4q07ne25o"]
+
+[ext_resource type="Script" uid="uid://ebtyf1h0qycg" path="res://pause_menu.gd" id="1_k0w1u"]
+[ext_resource type="Shader" uid="uid://c4wg5wro4k245" path="res://new_shader.gdshader" id="2_1och7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6efse"]
+shader = ExtResource("2_1och7")
+shader_parameter/lod = 0.30000001425
+
+[sub_resource type="Animation" id="Animation_bpi0q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.30000001425]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vmyb1"]
+resource_name = "blur"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.30000001425, 0.72400003439]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_myy0f"]
+_data = {
+&"RESET": SubResource("Animation_bpi0q"),
+&"blur": SubResource("Animation_vmyb1")
+}
+
+[node name="PauseMenu" type="Control" unique_id=1560250963]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k0w1u")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1293065824]
+material = SubResource("ShaderMaterial_6efse")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=880863156]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -127.0
+offset_right = 103.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=257665058]
+layout_mode = 2
+theme_override_constants/separation = 24
+accessibility_region = true
+alignment = 1
+
+[node name="Resume" type="Button" parent="PanelContainer/VBoxContainer" unique_id=558844545]
+layout_mode = 2
+text = "Resume"
+
+[node name="Spellbook" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1199922913]
+layout_mode = 2
+text = "Spellbook"
+
+[node name="Main menu" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1192640474]
+layout_mode = 2
+text = "Main menu"
+
+[node name="Restart" type="Button" parent="PanelContainer/VBoxContainer" unique_id=948887575]
+layout_mode = 2
+text = "Restart"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1023987201]
+libraries/ = SubResource("AnimationLibrary_myy0f")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Spellbook" to="." method="_on_spellbook_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Main menu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
