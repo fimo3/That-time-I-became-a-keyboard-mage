@@ -1,26 +1,25 @@
+
 extends CanvasLayer
 
 const MAX_LEN := 6
 
-# Започваме с отключени Q, W, E, R, T, 5
 var unlocked_keys := {
 	"Q": true, "W": true, "E": true, "R": true, "T": true, "5": true
 }
 
 var typed_spell: String = ""
 var shift_held: bool = false
-var current_tab: String = "ELEMENTS" # ELEMENTS, COMBOS, EFFECTS, MODIFIERS
+var current_tab: String = "ELEMENTS"
 var selected_entry: Dictionary = {}
 
-# Категории по цветове:
-# Червено (RED) = Spell type / елементи
-# Кафяво (BROWN) = Area & Effects
-# Зелено (GREEN) = Target & Modifiers
-const COL_RED := "#FF5C5C"
-const COL_BROWN := "#D98A4E"
-const COL_GREEN := "#5CE68A"
-const COL_GOLD := "#F2C96B"
-const COL_LOCKED := "#6E6A75"
+const COL_RED := "#8d5524"
+const COL_BROWN := "#f1c27d"
+const COL_GREEN := "#e0ac69"
+const COL_GOLD := "#c68642"
+const COL_LOCKED := "#ffdbac"
+
+var book_font: Font
+var book_theme: Theme
 
 var elements_data: Array[Dictionary] = [
 	{"key": "1", "name": "Magic Missile", "cat": "RED", "desc": "A missile made of magic! How unique and interesting that is!", "dmg": "X + X/lvl", "cd": "Y - Y/lvl", "eff": "none", "comb": "ice, boulder"},
@@ -86,6 +85,14 @@ var spell_input_label: RichTextLabel
 var shift_badge: Label
 
 func _ready() -> void:
+	book_font = load("res://Assets/NewRocker-Regular.ttf") as Font
+
+	if book_font == null:
+		push_error("Could not load NewRocker-Regular.ttf")
+	else:
+		book_theme = Theme.new()
+		book_theme.default_font = book_font
+
 	_build_book_ui()
 	_switch_tab("ELEMENTS")
 	_update_spell_bar()
@@ -94,6 +101,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		shift_held = event.shift_pressed
 		_update_shift_badge()
+
 		if selected_entry.size() > 0:
 			_render_detail(selected_entry)
 
@@ -158,9 +166,12 @@ func _build_book_ui() -> void:
 	root_vbox.offset_top = 20
 	root_vbox.offset_bottom = -20
 	root_vbox.add_theme_constant_override("separation", 12)
+
+	if book_theme != null:
+		root_vbox.theme = book_theme
+
 	add_child(root_vbox)
 
-	# Горна лента с табове и Shift индикатор
 	var top_bar := HBoxContainer.new()
 	top_bar.add_theme_constant_override("separation", 10)
 	root_vbox.add_child(top_bar)
@@ -177,6 +188,7 @@ func _build_book_ui() -> void:
 		["EFFECTS", "3. Effects & Area (Brown)"],
 		["MODIFIERS", "4. Target & Mod (Green)"]
 	]
+
 	for t in tabs:
 		var b := Button.new()
 		b.text = t[1]
@@ -190,15 +202,16 @@ func _build_book_ui() -> void:
 	top_bar.add_child(shift_badge)
 	_update_shift_badge()
 
-	# Книжа: лява страница (списък) + дясна страница (детайли + Shift tooltip)
 	var book_panel := PanelContainer.new()
 	book_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.13, 0.10, 0.08)
 	style.border_color = Color(0.58, 0.43, 0.22)
 	style.set_border_width_all(3)
 	style.set_corner_radius_all(8)
 	style.set_content_margin_all(18)
+
 	book_panel.add_theme_stylebox_override("panel", style)
 	root_vbox.add_child(book_panel)
 
@@ -225,7 +238,6 @@ func _build_book_ui() -> void:
 	detail_rich.add_theme_font_size_override("normal_font_size", 16)
 	split.add_child(detail_rich)
 
-	# Долна лента за текущото заклинание (до 6 символа)
 	var bottom_panel := PanelContainer.new()
 	bottom_panel.custom_minimum_size = Vector2(0, 56)
 	root_vbox.add_child(bottom_panel)
@@ -237,10 +249,12 @@ func _build_book_ui() -> void:
 
 func _switch_tab(tab_name: String) -> void:
 	current_tab = tab_name
+
 	for c in list_container.get_children():
 		c.queue_free()
 
 	var source: Array[Dictionary]
+
 	match tab_name:
 		"ELEMENTS": source = elements_data
 		"COMBOS": source = combos_data
@@ -250,10 +264,12 @@ func _switch_tab(tab_name: String) -> void:
 	for item in source:
 		var btn := Button.new()
 		var is_unlocked := true
+
 		if tab_name == "ELEMENTS":
 			is_unlocked = unlocked_keys.get(item["key"], false)
 
 		var prefix := "[%s] " % item["key"]
+
 		if not is_unlocked:
 			btn.text = prefix + item["name"] + " (LOCKED)"
 			btn.modulate = Color(0.55, 0.55, 0.6)
@@ -283,11 +299,15 @@ func _render_detail(item: Dictionary) -> void:
 	if shift_held:
 		txt += "\n[color=%s][b]=== SHIFT TOOLTIP ===[/b]\n" % COL_GOLD
 		txt += "Damage / Scaling: %s\n" % item.get("dmg", "N/A")
+
 		if item.has("cd"):
 			txt += "Cooldown: %s\n" % item["cd"]
+
 		txt += "Effects: %s\n" % item.get("eff", "none")
+
 		if item.has("comb"):
 			txt += "Combinations: %s\n" % item["comb"]
+
 		txt += "[/color]"
 	else:
 		txt += "\n[color=#9E98A8](Hold SHIFT for detailed stats & combinations)[/color]"
@@ -295,6 +315,9 @@ func _render_detail(item: Dictionary) -> void:
 	detail_rich.text = txt
 
 func _update_shift_badge() -> void:
+	if shift_badge == null:
+		return
+
 	if shift_held:
 		shift_badge.text = "SHIFT: ACTIVE (Detailed Tooltip)"
 		shift_badge.add_theme_color_override("font_color", Color(0.4, 1.0, 0.55))
@@ -303,19 +326,24 @@ func _update_shift_badge() -> void:
 		shift_badge.add_theme_color_override("font_color", Color(0.75, 0.72, 0.8))
 
 func _update_spell_bar() -> void:
+	if spell_input_label == null:
+		return
+
 	var colored_chars := ""
+
 	for i in range(typed_spell.length()):
 		var ch := typed_spell[i]
 		var col := "#FFFFFF"
-		if ch in ["1","2","Q","W","A","S","Z","X","-","=","[","]",";","'",".","/"]:
+
+		if ch in ["1", "2", "Q", "W", "A", "S", "Z", "X", "-", "=", "[", "]", ";", "'", ".", "/"]:
 			col = COL_RED
-		elif ch in ["3","4","E","R","D","F","C","V","9","0","O","P","K","L","M",","]:
+		elif ch in ["3", "4", "E", "R", "D", "F", "C", "V", "9", "0", "O", "P", "K", "L", "M", ","]:
 			col = COL_BROWN
-		elif ch in ["5","T","6","Y","7","U","8","I","G","B","H","N","J"]:
+		elif ch in ["5", "T", "6", "Y", "7", "U", "8", "I", "G", "B", "H", "N", "J"]:
 			col = COL_GREEN
+
 		colored_chars += "[color=%s][b]%s[/b][/color] " % [col, ch]
 
 	spell_input_label.text = "  Spell (%d/%d): %s  |  [Space/Enter] Cast  |  [Backspace] Del  |  [Delete] Clear" % [
 		typed_spell.length(), MAX_LEN, colored_chars
 	]
-	
